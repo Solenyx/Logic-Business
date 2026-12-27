@@ -1,0 +1,1221 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Сигнал и шум. Бизнес</title>
+<meta name="claude:search" content="Обучающая игра по логике на русском языке на бизнес-понятиях. Нужно отделять существенные признаки от шума и собирать определения по схеме «ближайший род плюс видовое отличие». Два режима с 38 заданиями, блиц, ежедневный сигнал, журнал ошибок и награды. Темы: тёмная, светлая и новогодняя. Страница «Университет» с инфографикой «Искусство видеть суть». Диплом убран. похоже на тренажёр или квиз.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;600&family=Unbounded:wght@500;700&display=swap">
+<style>
+/* Раскладка: одна колонка по центру, звёздное небо на заднем плане, крупные карточки заданий. */
+:root{
+  --bg:#0B0B2B; --bg2:#141443; --card:#1B1B4B; --line:#35357F;
+  --fg:#EDEBFF; --muted:#ABA6DE; --acc:#FFC857; --gold:#FFC857; --on-gold:#2A2000;
+  --cyan:#6CE5F0; --violet:#7C5CFF; --ok:#5EE0A0; --bad:#FF7A8A;
+  --star:rgba(237,235,255,.85); --pa:.5;
+  --head:'Unbounded','Trebuchet MS',system-ui,sans-serif;
+  --body:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]):not([data-theme="ny"]){
+  --bg:#F3F1FF; --bg2:#E8E4FF; --card:#FFFFFF; --line:#CBC4F3;
+  --fg:#17143A; --muted:#58538F; --acc:#7A4E00; --gold:#F5B83A; --on-gold:#2A2000;
+  --cyan:#0A6F7A; --violet:#5B3FD0; --ok:#0E7A4B; --bad:#B3263D;
+  --star:rgba(91,63,208,.45); --pa:.22; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F3F1FF; --bg2:#E8E4FF; --card:#FFFFFF; --line:#CBC4F3;
+  --fg:#17143A; --muted:#58538F; --acc:#7A4E00; --gold:#F5B83A; --on-gold:#2A2000;
+  --cyan:#0A6F7A; --violet:#5B3FD0; --ok:#0E7A4B; --bad:#B3263D;
+  --star:rgba(91,63,208,.45); --pa:.22; color-scheme:light}
+:root[data-theme="dark"]{
+  --bg:#0B0B2B; --bg2:#141443; --card:#1B1B4B; --line:#35357F;
+  --fg:#EDEBFF; --muted:#ABA6DE; --acc:#FFC857; --gold:#FFC857; --on-gold:#2A2000;
+  --cyan:#6CE5F0; --violet:#7C5CFF; --ok:#5EE0A0; --bad:#FF7A8A;
+  --star:rgba(237,235,255,.85); --pa:.5; color-scheme:dark}
+
+:root[data-theme="ny"]{
+  --bg:#0C2620; --bg2:#12382E; --card:#17463A; --line:#2F7A63;
+  --fg:#FFF6E5; --muted:#B9DCCB; --acc:#FFD76A; --gold:#FFD76A; --on-gold:#2A1A00;
+  --cyan:#8FF0D6; --violet:#E04B5A; --ok:#7CE8A8; --bad:#FF9A9A;
+  --star:rgba(255,255,255,.9); --pa:.5; color-scheme:dark}
+:root[data-theme="ny"] body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(14px + env(safe-area-inset-top,0px));z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 12px 9px,#ff5a5f 0 4px,transparent 5px) 0 env(safe-area-inset-top,0px)/48px 14px repeat-x,radial-gradient(circle at 36px 9px,#ffd76a 0 4px,transparent 5px) 0 env(safe-area-inset-top,0px)/48px 14px repeat-x;animation:tw 2s steps(2) infinite}
+@keyframes tw{50%{opacity:.55}}
+:root[data-theme="ny"]{
+  --bg:#0A1F2B; --bg2:#10303D; --card:#14394A; --line:#2F6B7C;
+  --fg:#F6FAF4; --muted:#A9CBC4; --acc:#FFD27A; --gold:#FFC857; --on-gold:#2A1E00;
+  --cyan:#9FE8D6; --violet:#E5384F; --ok:#7CE0A0; --bad:#FF9A9A;
+  --star:rgba(255,255,255,.9); --pa:.0; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body);min-height:100vh;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding-block:16px 48px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.6rem,6vw,2.3rem)} h2{font-size:1.15rem} h3{font-size:1rem}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-radius:8px}
+.muted{color:var(--muted)} .acc{color:var(--acc)}
+.top{display:flex;align-items:center;gap:8px;padding-block:6px 14px;flex-wrap:wrap}
+.logo{font-family:var(--head);font-weight:700;font-size:.95rem;letter-spacing:.04em;display:flex;align-items:center;gap:8px;margin-right:auto;background:none;border:0;padding:6px 0}
+.logo i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--cyan),var(--violet));box-shadow:0 0 12px var(--violet)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:6px 12px;font-size:.85rem;font-variant-numeric:tabular-nums}
+.ibtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.btn{border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:12px 18px;font-weight:600;min-height:46px}
+.btn:hover{border-color:var(--cyan)}
+.btn.pri{background:var(--gold);color:var(--on-gold);border-color:transparent}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn[disabled]{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stack{display:flex;flex-direction:column;gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px}
+.hero{padding-block:8px 18px;display:flex;flex-direction:column;gap:10px}
+.hero p{color:var(--muted);max-width:56ch}
+.rank{display:flex;flex-direction:column;gap:8px}
+.rank b{font-family:var(--head);font-size:1.05rem}
+.meter{height:10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+.meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));border-radius:99px;transition:width .5s}
+.tile{text-align:left;display:flex;flex-direction:column;gap:6px;min-height:128px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.tile:hover{border-color:var(--cyan);transform:translateY(-2px)} .tile{transition:transform .15s,border-color .15s}
+.tile h3{color:var(--acc)} .tile small{color:var(--muted);font-size:.85rem}
+.tile .big{margin-top:auto;font-size:.85rem;color:var(--cyan);font-variant-numeric:tabular-nums}
+.sec{display:flex;align-items:baseline;gap:10px;margin:18px 0 10px}
+.sec h2{color:var(--acc)} .sec span{color:var(--muted);font-size:.85rem}
+.planet{--h:260;width:44px;height:44px;border-radius:50%;flex:none;background:radial-gradient(circle at 32% 28%,hsl(var(--h) 90% 78%),hsl(var(--h) 70% 45%) 55%,hsl(var(--h) 60% 22%));box-shadow:0 0 16px hsl(var(--h) 80% 55% /.45)}
+.mis{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.mis:hover{border-color:var(--cyan)}
+.mis b{display:block;overflow-wrap:anywhere}
+.stars{letter-spacing:.12em;font-size:.95rem;color:var(--line)} .stars .on{color:var(--gold)}
+.play-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.play-head .t{flex:1;min-width:0;font-family:var(--head);font-size:.9rem;overflow-wrap:anywhere}
+.prog{height:8px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;margin-bottom:14px}
+.prog>i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.ctx{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.ctx .k{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.ctx .n{font-family:var(--head);font-size:1.25rem}
+.ctx .d{color:var(--muted)}
+.q{font-size:1.2rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.q small{display:block;font-weight:400;font-size:.85rem;color:var(--muted);margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.ans{display:flex;flex-direction:column;gap:2px;text-align:left;border:2px solid var(--line);background:var(--bg2);border-radius:14px;padding:14px;min-height:76px;transition:border-color .15s,background .15s,transform .15s}
+.ans b{font-family:var(--head);font-size:1rem} .ans span{font-size:.82rem;color:var(--muted)}
+.ans:not([disabled]):hover{border-color:var(--cyan);transform:translateY(-1px)}
+.ans.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg2))}
+.ans.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg2))}
+.ans.dim{opacity:.55}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{display:flex;flex-direction:column;gap:4px;text-align:left;border:2px solid var(--line);background:var(--bg2);border-radius:14px;padding:13px 14px}
+.opt:not([disabled]):hover{border-color:var(--cyan)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg2))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg2))}
+.opt .lab{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.opt.ok .lab{color:var(--ok)} .opt.no .lab{color:var(--bad)} .opt .lab.m{color:var(--muted)}
+.opt .w{font-size:.88rem;color:var(--muted)}
+.fb{margin-top:16px;border-radius:14px;padding:14px;border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:6px}
+.fb.ok{border-color:var(--ok)} .fb.no{border-color:var(--bad)}
+.fb b{font-family:var(--head);font-size:.95rem} .fb.ok b{color:var(--ok)} .fb.no b{color:var(--bad)}
+.zones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.zone{border-radius:14px;padding:10px;min-height:72px;display:flex;flex-direction:column;gap:6px;font-size:.82rem}
+.zone h3{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.zone.core{border:2px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent)} .zone.core h3{color:var(--acc)}
+.zone.noise{border:2px dashed var(--line)} .zone.noise h3{color:var(--muted)}
+.cp{border-radius:8px;padding:5px 8px;background:var(--bg2);border:1px solid var(--line);overflow-wrap:anywhere;animation:pop .35s}
+.zone.core .cp{border-color:var(--gold)} .zone.noise .cp{opacity:.6;text-decoration:line-through;text-decoration-color:var(--muted)}
+.cp.x{border-color:var(--bad)!important}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.defn{margin-top:14px;border:1px dashed var(--line);border-radius:14px;padding:12px;font-size:1.02rem;overflow-wrap:anywhere}
+.defn .g{color:var(--acc);font-weight:600} .defn .d{color:var(--cyan);font-weight:600} .defn .e{color:var(--muted)}
+.hint{margin-top:10px;font-size:.88rem;color:var(--cyan)}
+.timer{height:10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;flex:1}
+.timer>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--bad),var(--gold));transition:width .25s linear}
+.combo{font-family:var(--head);color:var(--acc);min-width:3.2em;text-align:right;font-variant-numeric:tabular-nums}
+.res{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.res .stars{font-size:2.2rem}
+.res .score{font-family:var(--head);font-size:1.6rem}
+.res .xp{color:var(--acc);font-weight:600}
+.mist{text-align:left;width:100%;display:flex;flex-direction:column;gap:8px}
+.mist div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.9rem;overflow-wrap:anywhere}
+.mist b{color:var(--bad)}
+.bd{display:flex;gap:12px;align-items:flex-start}
+.bd .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--head);background:var(--bg2);border:1px solid var(--line);flex:none;color:var(--muted)}
+.bd.on .ic{background:var(--gold);color:var(--on-gold);border-color:transparent}
+.bd.off{opacity:.6}
+.bd p{font-size:.88rem;color:var(--muted)}
+.jr{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg2)}
+.jr small{color:var(--muted)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);border-color:transparent}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(5,5,25,.72);display:grid;place-items:center;padding:16px;overflow:auto}
+.modal{max-width:560px;width:100%;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.modal ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--gold);color:var(--on-gold);border-radius:14px;padding:12px 16px;font-weight:600;max-width:90vw;text-align:center;animation:pop .3s}
+.nar{max-width:720px;margin:0 auto}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start;margin-top:6px}
+.camp{display:flex;gap:16px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px;transition:border-color .15s,transform .15s}
+.camp:hover{border-color:var(--gold);transform:translateY(-2px)}
+.camp .planet{width:64px;height:64px}
+.camp .ct{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.camp h3{font-size:1.15rem;color:var(--acc)} .camp small{color:var(--muted);font-size:.9rem}
+.camp .big{font-size:.85rem;color:var(--cyan);font-variant-numeric:tabular-nums}
+.uni{display:flex;flex-direction:column;gap:10px;position:sticky;top:12px}
+.uni .k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.uni h2{color:var(--acc)} .uni p{font-size:.9rem}
+.xray{position:relative;aspect-ratio:360/320;width:100%;max-width:560px;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.xray.mini{aspect-ratio:160/320;max-width:130px}
+.xray svg{display:block;width:100%;height:100%}
+.xray .a,.xray .b{position:absolute;inset:0}
+.xray .b{clip-path:inset(0 0 0 var(--x,50%))}
+.xray .scan{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;margin-left:-1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.sl{display:flex;flex-direction:column;gap:6px;max-width:560px;margin:14px auto 0;font-size:.85rem;color:var(--muted)}
+.sl input{width:100%;accent-color:var(--gold);height:28px}
+.les{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.les p{margin-top:6px;font-size:.9rem}
+.ev2{display:flex;flex-direction:column;gap:14px}
+.ev{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.evi{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;flex:1;min-width:110px}
+.evi svg{width:56px;height:56px} .evi small{color:var(--muted);font-size:.75rem}
+.evf{width:36px;color:var(--cyan);flex:none} .evf svg{width:36px;height:36px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:820px){.cols{grid-template-columns:1fr}.uni{position:static}}
+
+.wrap{max-width:980px}
+.s-play,.s-result,.s-journal,.s-awards,.s-settings,.s-uni{max-width:760px;margin-inline:auto}
+.chipb:hover{border-color:var(--cyan)}
+.hubcols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;align-items:start}
+.camps{display:grid;gap:12px}
+.camp{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;text-align:left;background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:18px;align-items:center;transition:transform .15s,box-shadow .15s}
+.camp:hover{transform:translateY(-2px);box-shadow:0 6px 28px color-mix(in srgb,var(--gold) 28%,transparent)}
+.camp .planet.big{width:72px;height:72px}
+.camp .ct{display:flex;flex-direction:column;gap:6px;min-width:0}
+.camp b{font-family:var(--head);font-size:1.25rem;color:var(--acc)}
+.camp .cd2{color:var(--muted);font-size:.92rem}
+.camp .cs{font-size:.85rem;color:var(--cyan);font-variant-numeric:tabular-nums}
+.camp .go{grid-column:1/-1;justify-self:end;font-weight:600;color:var(--on-gold);background:var(--gold);border-radius:10px;padding:8px 14px}
+.tag{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+.side{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;transition:transform .15s,border-color .15s}
+.side:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.side h3{font-size:1.15rem;color:var(--acc)} .side>span{color:var(--muted);font-size:.9rem}
+.side .big{color:var(--cyan);font-size:.88rem;margin-top:4px}
+.side.uni{background:linear-gradient(160deg,var(--card),var(--bg2))}
+.profcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.embcard{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.emb{--rx:0deg;--ry:0deg;width:min(100%,280px);aspect-ratio:1;cursor:pointer;transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .15s;border-radius:50%;touch-action:manipulation}
+.emb.pulse{animation:emp .6s}
+@keyframes emp{40%{transform:perspective(700px) scale(1.12)}}
+.embsvg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 18px color-mix(in srgb,var(--gold) 45%,transparent))}
+.embsvg.lk{filter:grayscale(1) brightness(.6);opacity:.7}
+.embsvg .ring{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 5}
+.embsvg .sat{fill:var(--cyan)} .embsvg .sat.b{fill:var(--gold)}
+.embsvg .orb{transform-box:view-box;transform-origin:120px 120px;animation:spin linear infinite}
+.embsvg .ray{stroke:var(--gold);stroke-width:3;stroke-linecap:round;opacity:.8}
+.embsvg .dust{fill:var(--muted);animation:drift 3s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(8px)}}
+.rname{color:var(--acc)} .rdesc{max-width:34ch;min-height:3em}
+.xpbig{font-family:var(--head);font-size:1.8rem;font-variant-numeric:tabular-nums}
+.embcard .meter{width:100%}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.rung{display:flex;gap:12px;align-items:center;text-align:left;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);opacity:.6}
+.rung.on{opacity:1} .rung.sel{border-color:var(--gold);opacity:1}
+.rung .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--muted);flex:none}
+.rung.on .dot{background:var(--gold);color:var(--on-gold);border-color:transparent}
+.rung small{display:block;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg2)}
+.stats b{display:block;font-family:var(--head);font-size:1.1rem;color:var(--acc)} .stats small{color:var(--muted)}
+.xr{position:relative;aspect-ratio:360/260;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.xr .l{position:absolute;inset:0;width:100%;height:100%}
+.xr .bp{clip-path:inset(0 0 0 var(--p))}
+.xl{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1px;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.xr .lb{fill:#fff;stroke:#c9c0ac} .xr .lt{fill:#3a3326;font-size:9.5px;font-family:var(--body)} .xr .cl{stroke:#8d836c;stroke-width:1.2} .xr .cd{fill:#8d836c}
+.xr .bp .lb{fill:#0B1B3A;stroke:#6CE5F0} .xr .bp .lt{fill:#EDEBFF} .xr .bp .cl{stroke:#6CE5F0} .xr .bp .cd{fill:#6CE5F0}
+#xrr{width:100%;margin-top:12px;accent-color:var(--gold);height:28px}
+.xcap{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.85rem;color:var(--muted);margin-top:6px}
+.fun{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg2);display:flex;flex-direction:column;gap:10px}
+.fn{font-family:var(--head);color:var(--acc)}
+.drop{display:flex;flex-wrap:wrap;gap:6px}.drop span{font-size:.78rem;padding:3px 8px;border-radius:99px;border:1px dashed var(--line);color:var(--muted);text-decoration:line-through}
+.keep{display:flex;flex-direction:column;gap:2px}.keep small{color:var(--cyan);text-transform:uppercase;letter-spacing:.1em;font-size:.7rem}.keep b{font-family:var(--head)}.keep span{font-size:.88rem;color:var(--muted)}
+.verd{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:12px}.verd .bad{color:var(--bad)}.verd .okc{color:var(--ok)}
+.steps{margin:10px 0 14px;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold);border-color:transparent}
+#garland{display:none}
+:root[data-theme="ny"] #garland{display:block;position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:26px;z-index:3;pointer-events:none;
+  background:radial-gradient(circle at 12px 15px,#ff5468 0 5px,transparent 6px),radial-gradient(circle at 42px 15px,#ffd166 0 5px,transparent 6px),radial-gradient(circle at 72px 15px,#4fe3a3 0 5px,transparent 6px),radial-gradient(circle at 102px 15px,#6cc8ff 0 5px,transparent 6px),linear-gradient(var(--line),var(--line));
+  background-size:120px 26px,120px 26px,120px 26px,120px 26px,100% 2px;background-position:0 0,0 0,0 0,0 0,0 4px;background-repeat:repeat-x;animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.65}to{opacity:1}}
+:root[data-theme="ny"] .wrap{padding-top:34px}
+@media (max-width:760px){.hubcols,.profcols{grid-template-columns:1fr}}
+@media (max-width:420px){.xcap{grid-template-columns:1fr}}
+.s-uni{max-width:1000px}
+.ig{background:#f4f3ee;color:#1b1b1b;border:1px solid #cfcfc8;border-radius:14px;overflow:hidden;font-family:Arial,'Helvetica Neue',var(--body),sans-serif}
+.igh{padding:22px 24px 16px}.igh h2{font-family:inherit;font-weight:500;font-size:clamp(1.3rem,3.6vw,2.1rem);line-height:1.15;margin-bottom:10px;text-wrap:balance}
+.igh p{font-size:clamp(.88rem,1.6vw,1.05rem);color:#2b2b2b;max-width:70ch}
+.igrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #cfcfc8;border-bottom:1px solid #cfcfc8}
+.igp{display:flex;flex-direction:column;padding:14px 0 14px;min-width:0;position:relative}
+.igp+.igp{border-left:1px solid #cfcfc8}
+.igp h3{font-family:inherit;font-weight:700;font-size:1.02rem;text-align:center;padding:4px 10px 0}
+.igp.p1{background:#f4f3ee}.igp.p3{background:#14202e;color:#fff;border-left-color:#2a3c52}
+.igp.p3 h3{color:#fff}
+.igp.p2{background:linear-gradient(90deg,#f4f3ee 50%,#14202e 50%)}
+.igp h3.split{background:linear-gradient(90deg,#1b1b1b 50%,#fff 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.igsvg{width:100%;height:auto;display:block}
+.igc{fill:#fff;stroke:#c9c9c4}.igct{font-size:14.5px;fill:#333;font-family:Arial,sans-serif}
+.igl path{stroke:#6d6d6d;stroke-width:1.3;fill:none}.igl2 path{stroke:#9fb3c8;stroke-width:1.3;fill:none}
+.igw{font-size:14.5px;fill:#e6edf5;font-family:Arial,sans-serif}
+.igp .cap{font-size:.84rem;line-height:1.4;padding:6px 16px 4px;margin-top:auto}
+.igp.p3 .cap{color:#dfe7f0}
+.igev{border-bottom:1px solid #cfcfc8}
+.evh{background:#e8e8e3;text-align:center;font-weight:700;font-size:.9rem;padding:8px;letter-spacing:.03em;border-bottom:1px solid #cfcfc8}
+.evg{display:grid;grid-template-columns:1fr 1fr}.evg .evc+.evc{border-left:1px solid #cfcfc8}
+.evc{display:flex;align-items:center;gap:10px;padding:12px 14px;flex-wrap:wrap;min-width:0}
+.igi{width:72px;height:58px;flex:none;display:block}
+.evt{display:flex;flex-direction:column;min-width:0}.evt small{font-size:.85rem;color:#333}.evt b{font-size:1.02rem}
+.igf{width:84px;height:42px;flex:none}
+.igkey{display:flex;gap:14px;align-items:center;padding:14px 20px;margin:0}
+.igkey p{font-size:.9rem;line-height:1.4;color:#222}.igk{width:34px;height:34px;flex:none}
+@media (max-width:760px){.igrow{grid-template-columns:1fr}.igp+.igp{border-left:0;border-top:1px solid #cfcfc8}.evg{grid-template-columns:1fr}.evg .evc+.evc{border-left:0;border-top:1px solid #cfcfc8}}
+/* эмблемы рангов */
+.embsvg{--rc:#fff}
+.embsvg .cloud{fill:var(--rc);opacity:.14;animation:drift 6s ease-in-out infinite alternate}.embsvg .cloud.c2{animation-delay:-3s}
+.embsvg .dust{fill:var(--rc);animation:drift 3s ease-in-out infinite alternate}
+.embsvg .glow{transform-box:view-box;transform-origin:120px 120px;animation:pul 3s ease-in-out infinite}
+.embsvg .flare{transform-box:view-box;transform-origin:120px 120px;animation:pul 2.4s ease-in-out infinite}
+.embsvg .spk{fill:#ffd27a;animation:fly 2.6s ease-out infinite}
+.embsvg .pstar{transform-box:view-box;transform-origin:120px 120px;stroke:#fff;stroke-width:1.5;stroke-linejoin:round;animation:pul 3.2s ease-in-out infinite}
+.embsvg .pstar2{fill:rgba(255,255,255,.55);transform-box:view-box;transform-origin:120px 120px;animation:spin 30s linear infinite}
+.embsvg .spin{transform-box:view-box;transform-origin:120px 120px;animation:spin 14s linear infinite}
+.embsvg .spin.slow{animation-duration:24s}.embsvg .spin.vslow{animation-duration:60s}.embsvg .rev{animation-direction:reverse}
+.embsvg .bgd{fill:var(--rc);opacity:.5}
+.embsvg .edge{stroke:var(--rc);stroke-width:2;stroke-dasharray:90;stroke-dashoffset:90;animation:draw 6s ease-in-out infinite}
+.embsvg .tw{fill:#fff;animation:twk 2.2s ease-in-out infinite}
+.embsvg .flare2{fill:#fff;opacity:.9}
+.embsvg .tick{stroke:var(--rc);stroke-width:2;stroke-linecap:round}
+.embsvg .dring{fill:none;stroke:var(--rc);stroke-width:1.4;stroke-dasharray:3 6;transform-box:view-box;transform-origin:120px 120px;animation:spin 40s linear infinite reverse}
+.embsvg .arc{fill:none;stroke-width:3;stroke-linecap:round}
+.embsvg .lid{fill:rgba(255,233,168,.14);stroke:var(--rc);stroke-width:2.5}
+.embsvg .eye{transform-box:view-box;transform-origin:120px 120px;animation:blink 6s infinite}
+.embsvg .sat{fill:#6CE5F0}.embsvg .sat.b{fill:#FF7A8A}
+@keyframes pul{50%{transform:scale(1.08)}}
+@keyframes fly{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+@keyframes draw{0%,10%{stroke-dashoffset:90}45%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-90}}
+@keyframes twk{50%{opacity:.35}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+.embcard .meter>i{background:var(--rc)}
+.rname{color:var(--rc)!important}
+.mini{width:46px;height:46px;flex:none;display:block}.mini .embsvg{width:100%;height:100%;filter:none}
+.rung{border-left:4px solid var(--rc)}.rung.sel{border-color:var(--rc);box-shadow:0 0 0 1px var(--rc)}
+.xr{aspect-ratio:420/440;max-width:520px;margin-inline:auto}#xrr{display:block;max-width:520px;margin-inline:auto}.xcap{max-width:520px;margin-inline:auto}
+.side.uni{padding:0;overflow:hidden;gap:0}.side.uni .scene{width:100%;height:auto;display:block}.side.uni .sb{display:flex;flex-direction:column;gap:8px;padding:14px 18px 18px;color:var(--muted);font-size:.9rem}
+.scene .hor{fill:var(--card);stroke:var(--cyan);stroke-opacity:.45}.scene .bld{fill:var(--bg2);stroke:var(--acc);stroke-width:1.4;stroke-linejoin:round}.scene .bld rect{stroke-width:1}
+.scene .win{fill:var(--gold);animation:twk 3s ease-in-out infinite}.scene .cap{fill:var(--gold);stroke:var(--on-gold);stroke-width:.8;stroke-linejoin:round}
+.scene .pin{fill:var(--cyan)}.scene .pin circle{fill:var(--bg)}.scene .tws{fill:var(--star);animation:twk 2.6s ease-in-out infinite}
+.side.uni:hover .cap{transform:translateY(-3px)}.scene .cap{transition:transform .25s}
+.rung.locked{opacity:.75;border-left-color:var(--line);cursor:not-allowed}.rung.locked .lockic{display:grid;place-items:center;border-radius:12px;background:var(--card);color:var(--muted)}.lockic svg{width:24px;height:24px}
+@media (max-width:420px){.two,.zones{grid-template-columns:1fr}.wrap{padding-block:10px 40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.nomo *{animation:none!important;transition:none!important}
+
+/* кампания */
+.cswitch{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--card);margin:0 0 14px}
+.cswitch button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.cswitch button.on{background:var(--acc);color:var(--card)}.cswitch button.lk{opacity:.65}.cswitch svg{width:14px;height:14px}
+.c1ok{border-color:var(--gold);margin-bottom:14px}.c1ok h3{margin-bottom:4px}
+/* эмблемы кампании 2 */
+.e2 .q-pul{animation:q-pul 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.e2 .q-wob{animation:q-wob 5s ease-in-out infinite;transform-origin:120px 120px}
+.e2 .q-drift{animation:q-drift 4.5s ease-in-out infinite}
+.e2 .q-beam{animation:q-spin 6s linear infinite;transform-origin:120px 64px}
+.e2 .q-spin{animation:q-spin 9s linear infinite;transform-origin:120px 120px}
+.e2 .q-spinr{animation:q-spin 13s linear infinite reverse;transform-origin:120px 120px}
+.e2 .q-ray{animation:q-ray 2.4s ease-in-out infinite}
+.e2 .q-node{animation:q-node 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.e2.lk{filter:grayscale(1) brightness(.5)}
+@keyframes q-pul{50%{opacity:.55;transform:scale(1.07)}}@keyframes q-wob{50%{transform:rotate(14deg)}}@keyframes q-drift{50%{transform:translate(8px,-6px)}}
+@keyframes q-spin{to{transform:rotate(360deg)}}@keyframes q-ray{50%{opacity:.4}}@keyframes q-node{50%{transform:scale(1.35)}}
+/* кампус */
+.campus{position:relative;overflow:hidden;border-radius:18px;padding:16px;color:#3B2417;font-family:var(--body);min-height:560px;isolation:isolate;
+ background:linear-gradient(180deg,#F3B56B 0%,#E9A15C 34%,#C9814A 100%);box-shadow:inset 0 0 90px rgba(80,30,10,.55)}
+.campus.rlab{background:linear-gradient(180deg,#5A4A5E 0%,#463B4F 40%,#2E2736 100%);color:#F4E6D2}
+.cgrain{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.22;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .1 0 0 0 .7 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.campus::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(40,12,4,.45) 100%)}
+.leaves{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.lf{position:absolute;top:-24px;width:14px;height:10px;background:var(--c);border-radius:0 80% 0 80%;opacity:.85;animation:lfall linear infinite}
+@keyframes lfall{0%{transform:translate(0,-20px) rotate(0)}50%{transform:translate(40px,300px) rotate(200deg)}100%{transform:translate(-20px,640px) rotate(420deg)}}
+.chead{position:relative;z-index:3;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.hand{font-family:'Caveat',cursive;font-size:2.4rem;font-weight:700;line-height:1;transform:rotate(-2deg);text-shadow:0 2px 0 rgba(255,235,200,.45)}
+.rooms{display:flex;gap:8px}
+.rooms button{font:inherit;cursor:pointer;border:0;padding:8px 14px;background:#FFF3D6;color:#3B2417;border-radius:3px;box-shadow:0 3px 8px rgba(40,12,4,.4);transform:rotate(-1.5deg);display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.rooms button+button{transform:rotate(1.2deg)}.rooms button small{font-family:'Caveat',cursive;font-size:1.05rem;opacity:.75}
+.rooms button.on{background:#FFE08A;outline:2px solid #3B2417}
+.cwall{position:relative;z-index:3}
+.board{background:#B97C45;border:10px solid #7A4A25;border-radius:6px;padding:14px;box-shadow:0 10px 30px rgba(40,12,4,.45),inset 0 0 40px rgba(60,25,8,.45);background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 7px)}
+.board .ig{box-shadow:0 8px 20px rgba(40,12,4,.5)}
+.lamp{position:absolute;right:-6px;top:-8px;width:10px;height:70px;background:#2B2B33;border-radius:4px;z-index:2;display:none}
+.cfoot .btn{background:#FFF3D6;color:#3B2417;border:0;box-shadow:0 3px 8px rgba(40,12,4,.4)}
+.cfoot{position:relative;z-index:3;margin-top:16px;display:flex;justify-content:center}
+.lab{position:relative;padding:8px 0 40px}
+.lab .beam{position:absolute;left:50%;top:-30px;width:90%;height:100%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,236,190,.5),rgba(255,236,190,.04));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:beamf 5s ease-in-out infinite;pointer-events:none}
+@keyframes beamf{50%{opacity:.7}}
+.mote{position:absolute;width:4px;height:4px;border-radius:50%;background:#FFE9B8;opacity:.7;animation:mote 7s ease-in-out infinite}
+.mote.m1{left:30%;top:30%}.mote.m2{left:58%;top:20%;animation-delay:-2s}.mote.m3{left:72%;top:50%;animation-delay:-4s}.mote.m4{left:44%;top:62%;animation-delay:-5s}
+@keyframes mote{50%{transform:translate(18px,-26px);opacity:.15}}
+.screen{position:relative;background:#E9E2D2;border:8px solid #2A2530;border-radius:6px;padding:14px;box-shadow:0 12px 34px rgba(0,0,0,.5);max-width:620px;margin:0 auto}
+.screen .pin{position:absolute;top:-14px;left:50%;width:2px;height:10px;background:#2A2530}
+.labcard{color:#1b1b1b;background:#FBF8F0;border-color:#cfc6b0}.labcard .muted{color:#5b5547}
+.desks{position:absolute;left:0;right:0;bottom:0;display:flex;gap:20px;justify-content:center;pointer-events:none}
+.desks i{width:26%;height:26px;background:#2A2028;border-radius:6px 6px 0 0;box-shadow:0 -4px 0 #3b2c36}
+.gate{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#2B140C;cursor:pointer;animation:gatefade 4.2s ease forwards}
+.gate svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:gzoom 3.6s ease-in forwards}
+.gate .dl,.gate .dr{transform-box:fill-box;animation:doorl 1.6s .7s ease forwards}.gate .dr{animation-name:doorr;transform-origin:right center}.gate .dl{transform-origin:left center}
+.gate .glow{opacity:0;animation:gglow 1.6s .7s forwards}
+.gt{position:relative;text-align:center;color:#FFF3D6;text-shadow:0 3px 12px rgba(0,0,0,.6);animation:gtt 3.4s ease forwards}
+.gt b{display:block;font-family:'Caveat',cursive;font-size:4.2rem;line-height:1}.gt span{font-family:'Caveat',cursive;font-size:1.7rem}
+.gs{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#FFF3D6;opacity:.7}
+@keyframes doorl{to{transform:perspective(300px) rotateY(-80deg)}}@keyframes doorr{to{transform:perspective(300px) rotateY(80deg)}}
+@keyframes gglow{to{opacity:1}}@keyframes gzoom{0%,40%{transform:scale(1)}100%{transform:scale(1.9)}}
+@keyframes gtt{0%{opacity:0;transform:translateY(16px)}25%,70%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes gatefade{0%,70%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media (max-width:640px){.hand{font-size:2rem}.gt b{font-size:3rem}.campus{padding:12px}.board{padding:8px;border-width:7px}}
+
+
+</style>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="garland" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top" id="top"></div>
+  <main id="view"></main>
+  <div class="sr" id="live" aria-live="polite"></div>
+</div>
+<div id="layer"></div>
+<script>
+// Банк заданий. Режим 1: «Удали признак». Режим 2: «Сборка понятия». Бизнес и инфобизнес.
+const KIND={ok:'Верно',far:'Слишком далёкий род',alien:'Чужой род',narrow:'Слишком узко',wide:'Слишком широко',noise:'Несущественный признак',circle:'Порочный круг'};
+const GWHY={far:'Верно по смыслу, но это не ближайший род: между ним и понятием есть промежуточный род.',alien:'Понятие не относится к этому роду.',narrow:'Это вид, а не род: часть предметов понятия в него не входит.'};
+const LEVELS={1:'Ближняя орбита',2:'Переходная орбита',3:'Средняя орбита'};
+const ONLY='';
+Object.assign(KIND,{neighbor:'Функция соседнего понятия',side:'Побочная функция',effect:'Следствие, а не функция',coord:'Соседнее понятие, а не род',rel:'Связанное слово, но не род'});
+// Усложнение: шаг «Главная функция». Три правдоподобных неверных варианта: функция соседа, побочная функция, следствие.
+const HFN={
+client:[['Проявлять интерес к предложению и оставлять свой контакт','neighbor','Это функция лида. Он ещё ничего не купил, а клиент уже заплатил.'],['Рекомендовать компанию своим знакомым и друзьям','side','Клиент так делает, но не обязан: без рекомендаций он остаётся клиентом.'],['Приносить компании прибыль после вычета всех расходов','effect','Это следствие. Клиент платит, а прибыль зависит ещё и от расходов компании.']],
+price:[['Показывать, сколько денег компания потратила на производство товара','neighbor','Это себестоимость. Цена показывает, сколько платит покупатель.'],['Сообщать покупателю, что товар дорогой и качественный','side','Цена иногда сигнализирует о качестве, но это побочный эффект, а не главная функция.'],['Определять, сколько прибыли компания получит с продажи','effect','Прибыль зависит от цены, но это следствие, а не функция цены.']],
+product:[['Сообщать людям, что компания готова что-то им предложить','neighbor','Это функция рекламы, а не товара.'],['Формировать у покупателей образ бренда и доверие к нему','side','Товар влияет на образ бренда, но это побочный эффект.'],['Приносить компании выручку от каждой продажи','effect','Выручка следствие: товар приносит её, только если удовлетворяет потребность.']],
+profit:[['Показывать, сколько всего денег пришло от продаж за период','neighbor','Это выручка. Прибыль считается уже после вычета расходов.'],['Помогать владельцу решить, стоит ли расширять бизнес','side','Прибыль используют для таких решений, но это не её суть.'],['Служить источником дивидендов и бонусов для владельца','effect','Это способ потратить прибыль, а не то, что она показывает.']],
+lead:[['Показывать человека, который уже заплатил за товар или услугу','neighbor','Это клиент. Лид ещё только проявил интерес.'],['Показывать, из какого рекламного канала пришёл человек','side','Источник часто записывают у лида, но лид остаётся лидом и без этой записи.'],['Гарантировать компании будущую продажу этому человеку','effect','Лид ничего не гарантирует: многие лиды так ничего и не покупают.']],
+conversion:[['Показывать, сколько всего людей посетило сайт за период','neighbor','Это трафик (число посетителей). Конверсия сравнивает часть с целым.'],['Помогать сравнивать рекламные каналы между собой','side','Конверсию используют для сравнения, но это не её главная функция.'],['Увеличивать число продаж на сайте за счёт роста значения','effect','Конверсия только измеряет. Рост продаж следствие улучшений, а не функция показателя.']],
+ad:[['Объяснять, что именно получит клиент и на каких условиях','neighbor','Это функция оффера. Реклама привлекает внимание, а оффер описывает условия.'],['Делать название компании узнаваемым для большого круга людей','side','Узнаваемость бывает побочным результатом, а не главной функцией.'],['Увеличивать выручку компании за счёт новых продаж','effect','Рост выручки следствие: рекламу могут увидеть и ничего не купить.']],
+offer:[['Привлечь внимание большого круга людей к компании и её продукту','neighbor','Это функция рекламы. Оффер говорит конкретно, что и на каких условиях.'],['Собрать контакты людей для дальнейшей рассылки им сообщений','side','Контакты можно собирать оффером, но это не его главная функция.'],['Повысить долю людей, которые доходят до покупки','effect','Это следствие хорошего оффера (рост конверсии), а не его функция.']],
+audience:[['Показывать путь клиента от знакомства с предложением до покупки','neighbor','Это воронка продаж. Аудитория отвечает на вопрос «кому», а не «каким путём».'],['Помогать выбрать рекламный канал, где этих людей легче найти','side','Выбор канала следует из знания аудитории, но это не её функция.'],['Увеличивать продажи за счёт точной настройки рекламы','effect','Рост продаж следствие; аудитория лишь называет, кому адресовано предложение.']],
+funnel:[['Определять, кому предназначено предложение компании','neighbor','Это целевая аудитория. Воронка показывает путь, а не адресата.'],['Помогать находить этап, на котором теряется больше всего людей','side','Это полезное применение воронки, но не главная функция: воронка существует и без анализа.'],['Увеличивать прибыль компании за счёт отсева слабых клиентов','effect','Воронка сама ничего не увеличивает. Она лишь показывает путь.']],
+course:[['Привлекать новых подписчиков полезной бесплатной информацией','neighbor','Это функция бесплатного контента. Курс последовательно ведёт к результату.'],['Приносить автору стабильный доход от продаж','side','Доход обычен для курса, но курс остаётся курсом, даже если он бесплатный.'],['Формировать у аудитории образ автора как эксперта','effect','Это следствие хорошего курса, а не его функция.']],
+review:[['Подтверждать, что покупка действительно состоялась','neighbor','Это функция чека. Отзыв передаёт мнение, а не доказывает покупку.'],['Повышать доверие у людей, которые ещё не покупали','side','Так отзывы используют, но суть в мнении клиента о купленном.'],['Увеличивать число продаж на странице товара','effect','Рост продаж следствие, и то не всегда. Функция отзыва другая.']],
+subscriber:[['Платить за товары и услуги автора канала','neighbor','Это клиент. Подписчик может ничего не купить.'],['Увеличивать охваты и популярность канала автора','side','Побочный эффект: подписчик остаётся подписчиком и без этого.'],['Становиться покупателем после нескольких публикаций','effect','Такое возможно, но это следствие, а не функция подписчика.']],
+receipt:[['Передавать мнение покупателя о том, что он купил','neighbor','Это отзыв. Чек ничего не говорит о мнении.'],['Давать покупателю основание вернуть товар в магазин','side','Чек помогает при возврате, но суть в подтверждении покупки.'],['Давать компании данные для налогового учёта продаж','effect','Это использование чека, а не его функция: чек подтверждает покупку.']],
+budget:[['Показывать, сколько денег осталось после покрытия расходов','neighbor','Это прибыль. Бюджет — план на будущее, а не итог прошлого.'],['Сдерживать лишние траты внутри компании','side','Бюджет помогает экономить, но главная функция — планирование.'],['Гарантировать, что компания в итоге выйдет в прибыль','effect','Бюджет — план, а не гарантия результата.']],
+partner:[['Советовать продукт знакомым бесплатно, потому что он понравился','neighbor','Это сарафанное радио: там нет вознаграждения.'],['Повышать узнаваемость компании среди своей аудитории','side','Побочный эффект работы партнёра, а не его функция.'],['Увеличивать оборот компании без затрат на рекламу','effect','Это следствие, и затраты есть: партнёру платят вознаграждение.']],
+support:[['Предлагать клиентам более дорогой или расширенный вариант продукта','neighbor','Это апсейл, то есть продажа. Поддержка помогает, а не продаёт.'],['Собирать от клиентов обратную связь о продукте','side','Поддержка узнаёт много полезного, но это побочный результат.'],['Удерживать клиентов, чтобы они покупали снова','effect','Это следствие хорошей поддержки, а не её функция.']],
+wom:[['Приводить новых клиентов за процент от каждой продажи','neighbor','Это партнёрская программа: там есть вознаграждение.'],['Повышать доверие к бренду среди знакомых клиента','side','Побочный эффект, а не главная функция.'],['Снижать стоимость привлечения одного клиента','effect','Это следствие бесплатных рекомендаций.']],
+positioning:[['Ясно описывать, что клиент получит и на каких условиях','neighbor','Это оффер. Позиционирование про отличие от альтернатив.'],['Помогать придумать название, логотип и слоган','side','Это способы выразить позицию, а не сама позиция.'],['Позволять компании ставить цену выше, чем у конкурентов','effect','Это следствие сильной позиции.']],
+retention:[['Показывать, какая доля людей сделала нужное действие','neighbor','Это конверсия. Удержание про тех, кто остался.'],['Показывать, довольны ли клиенты работой компании','side','Связано, но удержание считают долей оставшихся, а не мнением клиентов.'],['Снижать расходы на привлечение новых клиентов','effect','Это следствие высокого удержания.']]};
+// Усложнение: шаг «Род». Добавлены соседнее понятие и связанное слово.
+const HGEN={
+revenue:[['процентный доход по вкладу','coord','Это тоже доход, но другого вида: сосед выручки, а не её род.'],['отчёт о продажах','rel','Отчёт лишь документ, в котором записана выручка. Выручка — деньги.']],
+expense:[['доход','coord','Доход — противоположное понятие, а не род расхода.'],['чек за покупку','rel','Чек лишь документ о трате, а не сама трата.']],
+discount:[['наценка','coord','Наценка стоит рядом со скидкой: цена меняется в обратную сторону.'],['промокод','rel','Промокод — один из способов получить скидку, а не род скидки.']],
+subscription:[['рассрочка','coord','Рассрочка тоже модель оплаты, но это сосед подписки, а не её род.'],['доступ к сервису','rel','Доступ — то, что клиент получает по подписке, а не сама подписка.']],
+customerdev:[['A/B-тест','coord','A/B-тест тоже метод исследования, но это сосед кастдева, а не его род.'],['список вопросов клиенту','rel','Это инструмент кастдева, а не его род.']],
+hypothesis:[['прогноз','coord','Прогноз тоже вид предположения, но это сосед гипотезы, а не её род.'],['вывод по итогам проверки','rel','Вывод получают после проверки гипотезы: он её результат, а не род.']],
+presale:[['распродажа','coord','Распродажа тоже вид продажи, но это сосед пресейла, а не его род.'],['предоплата','rel','Предоплата — только способ оплаты внутри пресейла. Пресейл — продажа целиком.']],
+unit:[['расчёт налогов','coord','Тоже вид расчёта, но это сосед юнит-экономики, а не её род.'],['таблица с цифрами','rel','Таблица лишь носитель расчёта, а не его род.']],
+breakeven:[['максимальный объём продаж','coord','Тоже вид объёма продаж, но это сосед точки безубыточности, а не род.'],['убыток','rel','Убыток бывает до этой точки, но он не её род.']],
+mailing:[['телефонный звонок','coord','Звонок тоже способ общения с клиентами, но это сосед рассылки, а не её род.'],['список подписчиков','rel','Это адресаты рассылки, а не её род.']],
+bonus:[['гарантия','coord','Гарантия тоже дополнение к предложению, но это сосед бонуса, а не его род.'],['причина купить','rel','Это то, ради чего делают бонус (его функция), а не род.']],
+competitor:[['поставщик','coord','Поставщик тоже участник рынка, но это сосед конкурента, а не его род.'],['причина падения продаж','rel','Это возможное следствие появления конкурента, а не его род.']],
+segment:[['клиентская база','coord','Клиентская база тоже группа клиентов, но другая. Это сосед сегмента, а не род.'],['портрет клиента','rel','Портрет описывает сегмент, но не является его родом.']],
+channel:[['способ удержания клиентов','coord','Тоже способ, но для удержания: сосед канала привлечения, а не род.'],['бюджет на рекламу','rel','Это ресурс, которым платят за канал, а не род.']],
+upsell:[['кросс-селл','coord','Кросс-селл (продажа сопутствующего товара) тоже вид дополнительной продажи: сосед апсейла.'],['рост среднего чека','rel','Это результат апсейла, а не его род.']],
+metric:[['цель бизнеса','coord','Цель — отдельное понятие: она показывает желаемое, а метрика — состояние бизнеса.'],['дашборд','rel','Дашборд — экран, где показывают метрики, а не их род.']],
+mvp:[['демо-версия','coord','Демо-версия тоже версия продукта, но это сосед MVP, а не его род.'],['проверка гипотезы','rel','Это цель, ради которой делают MVP, а не его род.']],
+valueprop:[['гарантия возврата денег','coord','Гарантия тоже обещание клиенту, но другого вида: сосед, а не род.'],['результат для клиента','rel','Это то, что обещают, а не само обещание.']]};
+
+// ======== Кампания 1. Режим 1 ========
+const M1=[
+{id:'client',lv:1,name:'Клиент',fn:{ok:'Покупать товары и услуги компании и платить за них',bad:['Производить товары для компании','Бесплатно рекламировать компанию']},items:[
+['Совершил покупку и заплатил',1,'Без покупки и оплаты человек остаётся прохожим или подписчиком, но не клиентом.'],
+['Получает взамен товар или услугу',1,'Клиент платит за что-то. Без получаемой ценности это просто перевод денег.'],
+['Живёт в Москве',0,'Город не влияет на то, клиент человек или нет.'],
+['Пришёл по рекламе в Instagram',0,'Источник не определяет суть: клиент остаётся клиентом, откуда бы ни пришёл.'],
+['Купил со скидкой 10%',0,'Скидка меняет цену, а не статус клиента.'],
+['Зовут Иван',0,'Имя относится к одному человеку, а не к понятию.']]},
+{id:'price',lv:1,name:'Цена',fn:{ok:'Показывать, сколько денег нужно заплатить за товар или услугу',bad:['Показывать, сколько товара на складе','Объяснять, как пользоваться товаром']},items:[
+['Выражена в деньгах',1,'Цена отвечает на вопрос «сколько денег»: без денег это не цена.'],
+['Относится к конкретному товару или услуге',1,'Цена без привязки к товару ничего не показывает.'],
+['Написана красным цветом',0,'Цвет ценника не влияет на смысл цены.'],
+['Заканчивается на 99',0,'Это маркетинговый приём. Цена 1000 тоже цена.'],
+['Указана на ценнике',0,'Место указания не входит в суть: цену можно назвать вслух.'],
+['Рядом перечёркнута старая цена',0,'Старая цена лишь приём. Цена существует и без неё.']]},
+{id:'product',lv:1,name:'Товар',fn:{ok:'Удовлетворять потребность покупателя и продаваться',bad:['Хранить деньги компании','Измерять эффективность рекламы']},items:[
+['Приносит покупателю пользу',1,'Без пользы покупать нечего.'],
+['Предназначен для продажи',1,'Вещь для себя не товар: товаром её делает продажа.'],
+['Красивая упаковка',0,'Упаковка помогает продавать, но не определяет товар.'],
+['Произведён за границей',0,'Страна производства не влияет на то, товар это или нет.'],
+['Весит 2 килограмма',0,'Вес бывает любым.'],
+['Логотип на корпусе',0,'Бренд не входит в суть понятия.']]},
+{id:'profit',lv:1,name:'Прибыль',fn:{ok:'Показывать, сколько денег остаётся после покрытия расходов',bad:['Показывать, сколько клиентов пришло','Показывать, сколько стоит один товар']},items:[
+['Считается как доходы минус расходы',1,'Это и есть смысл прибыли: сравнение того, что получено и потрачено.'],
+['Учитывает все расходы, а не часть',1,'Если вычесть не все расходы, получится не прибыль, а красивая цифра.'],
+['Записана в рублях',0,'Валюта бывает любой.'],
+['Посчитана за январь',0,'Период можно взять любой, суть не меняется.'],
+['Сумма большая',0,'Размер не определяет понятие. Прибыль бывает и маленькой.'],
+['Лежит на банковском счёте',0,'Где лежат деньги, не относится к сути прибыли.']]},
+{id:'lead',lv:2,name:'Лид',fn:{ok:'Показывать человека, который проявил интерес к предложению и оставил контакт',bad:['Показывать человека, который уже получил товар и ушёл','Показывать конкурента компании']},items:[
+['Проявил интерес к предложению',1,'Без интереса это случайный прохожий.'],
+['Оставил контакт для связи',1,'Без контакта с человеком не связаться. Это просто посетитель.'],
+['Пришёл из Telegram',0,'Канал не определяет лида.'],
+['Оставил заявку в 15:40',0,'Время заявки случайная деталь.'],
+['Зовут Анна',0,'Имя относится к одному человеку.'],
+['Студент',0,'Профессия не определяет понятие «лид».']]},
+{id:'conversion',lv:2,name:'Конверсия',fn:{ok:'Показывать, какая доля людей сделала нужное действие',bad:['Показывать общее число посетителей','Показывать сумму выручки']},items:[
+['Доля или процент, а не просто число',1,'Конверсия сравнивает часть с целым.'],
+['Считается от общего числа тех, кто мог сделать действие',1,'Нужны обе величины: сколько сделали действие и из скольких.'],
+['Нарисована на красном графике',0,'Вид графика не меняет смысл.'],
+['Выросла за месяц',0,'Рост или падение это изменение значения, а не суть.'],
+['Равна 3%',0,'У каждой конверсии своё значение.'],
+['Посчитал маркетолог',0,'Кто считает, не важно.']]},
+{id:'ad',lv:2,name:'Реклама',fn:{ok:'Сообщать людям о предложении, чтобы вызвать интерес',bad:['Хранить данные о клиентах','Принимать оплату от покупателей']},items:[
+['Сообщение о товаре, услуге или компании',1,'Без сообщения о предложении нечего показывать.'],
+['Обращена к кругу людей, а не к одному знакомому',1,'Реклама работает на аудиторию. Личная просьба другу рекламой не является.'],
+['Сделана в виде видео',0,'Бывают текст, картинка, аудио.'],
+['Показывается в Instagram',0,'Площадок много.'],
+['Яркие цвета',0,'Цвет не определяет рекламу.'],
+['Длится 15 секунд',0,'Длительность бывает любой.']]},
+{id:'offer',lv:2,name:'Оффер',fn:{ok:'Подтолкнуть клиента к покупке, ясно сказав, что он получит и на каких условиях',bad:['Описывать историю компании','Считать прибыль']},items:[
+['Названо, что получит клиент',1,'Без результата для клиента нет предложения.'],
+['Названы условия: цена и срок',1,'Без условий клиент не поймёт, на что соглашается.'],
+['Красный заголовок',0,'Цвет не влияет на суть.'],
+['Три абзаца текста',0,'Длина не определяет оффер. Бывает и одна строка.'],
+['Опубликован в Telegram',0,'Место публикации не входит в суть.'],
+['Подписан именем автора',0,'Подпись не определяет оффер.']]},
+{id:'audience',lv:3,name:'Целевая аудитория',fn:{ok:'Определять, кому предназначено предложение',bad:['Определять, сколько стоит товар','Определять, где производить товар']},items:[
+['Группа людей, а не один человек',1,'Целевая аудитория это класс людей. Один человек уже конкретный клиент.'],
+['Людей объединяет общая проблема или потребность',1,'Именно общая проблема делает группу целевой, а не просто набором людей.'],
+['У группы красивое название в таблице',0,'Название ничего не меняет.'],
+['В группе ровно 10 000 человек',0,'Размер случаен. Суть не в числе.'],
+['Нарисован аватар типичного представителя',0,'Картинка помогает запомнить, но не определяет аудиторию.'],
+['Описана в презентации',0,'Где записана, не влияет на суть.']]},
+{id:'funnel',lv:3,name:'Воронка продаж',fn:{ok:'Показывать путь клиента от знакомства с предложением до покупки',bad:['Показывать себестоимость товара','Хранить базу клиентов']},items:[
+['Последовательные этапы пути клиента',1,'Без этапов нет пути: получится просто набор действий.'],
+['На каждом этапе часть людей отсеивается',1,'Поэтому её и называют воронкой: вход широкий, выход узкий.'],
+['Нарисована в виде треугольника',0,'Форма рисунка не важна.'],
+['Пять этапов',0,'Число этапов бывает разным.'],
+['Собрана в Excel',0,'Инструмент не определяет воронку.'],
+['Стрелки красного цвета',0,'Цвет не влияет на суть.']]},
+];
+
+// ======== Кампания 1. Режим 2 ========
+const M2=[
+{id:'revenue',lv:1,c:'Выручка',
+g:'доход',gwhy:'Выручка это доход компании: деньги, которые она заработала. Это ближайший род.',
+gw:[['поступление денег','far'],['документ','alien'],['доход от продажи курсов','narrow']],
+d:'полученный от продажи товаров и услуг до вычета расходов',dwhy:'Источник (продажи) и момент (до вычета расходов) отличают выручку от прибыли и других доходов, например процентов по вкладу.',
+dw:[['поступивший на счёт компании','wide','Так поступает и кредит, и инвестиция. Они не от продаж.'],['полученный только наличными','narrow','Безналичная выручка тоже выручка. Признак исключает часть своих.'],['записанный в отчёте','noise','Место записи несущественно.']],
+tests:[['Деньги от продажи 100 курсов',1,'Получены от продаж.'],['Оплата за консультацию',1,'Получена от продажи услуги.'],['Кредит, полученный в банке',0,'Это заёмные деньги, а не плата клиентов.'],['Зарплата сотрудника',0,'Это расход, а не поступление.']]},
+{id:'expense',lv:1,c:'Расход',
+g:'трата денег',gwhy:'Расход это трата денег. Это ближайший род.',
+gw:[['действие с деньгами','far'],['доход','alien'],['трата на рекламу','narrow']],
+d:'связанная с работой бизнеса',dwhy:'Связь с работой бизнеса отличает расход компании от личных трат.',
+dw:[['любая трата денег','wide','Сюда попадают и личные покупки владельца.'],['на рекламу','narrow','Исключает аренду, зарплаты, хостинг.'],['оплаченная картой','noise','Способ оплаты несуществен.']],
+tests:[['Оплата рекламы',1,'Трата, связанная с работой бизнеса.'],['Оплата хостинга сайта',1,'Трата, связанная с работой бизнеса.'],['Личный поход владельца в кино',0,'Личная трата: бизнесу не принадлежит.'],['Деньги от продажи курса',0,'Это поступление, а не трата.']]},
+{id:'discount',lv:1,c:'Скидка',
+g:'снижение цены',gwhy:'Скидка снижает цену. Это ближайший род.',
+gw:[['изменение цены','far'],['налог','alien'],['сезонное снижение цены','narrow']],
+d:'при котором товар продаётся дешевле обычного',dwhy:'Продажа дешевле обычной цены отличает скидку от других изменений цены.',
+dw:[['связанное с ценой','wide','Повышение цены тоже связано с ценой.'],['на Чёрную пятницу','narrow','Исключает скидки в другое время.'],['написанное красным цветом','noise','Цвет несуществен.']],
+tests:[['Курс стоил 10 000, сегодня 8 000',1,'Дешевле обычного.'],['Промокод минус 15%',1,'Покупка выходит дешевле обычного.'],['Повышение цены на 10%',0,'Цена выросла, а не снизилась.'],['Налог в чеке',0,'Налог добавляется, а не снижает цену.']]},
+{id:'subscription',lv:1,c:'Подписка',
+g:'модель оплаты',gwhy:'Подписка это способ, которым клиент платит. Это ближайший род.',
+gw:[['способ получения денег','far'],['вид рекламы','alien'],['ежемесячная оплата видеосервиса','narrow']],
+d:'при которой клиент регулярно платит за доступ к продукту',dwhy:'Регулярная оплата за доступ отличает подписку от разовой покупки.',
+dw:[['при которой клиент платит деньги','wide','Платит и тот, кто купил один раз.'],['при которой платят каждый месяц','narrow','Годовая подписка тоже подписка.'],['оформленная онлайн','noise','Способ оформления несуществен.']],
+tests:[['Ежемесячная оплата видеосервиса',1,'Регулярная оплата за доступ.'],['Годовой платный доступ к клубу',1,'Регулярная оплата за доступ.'],['Разовая покупка курса навсегда',0,'Оплата одна, не регулярная.'],['Покупка книги в магазине',0,'Разовая покупка.']]},
+{id:'customerdev',lv:2,c:'Кастдев',
+g:'метод исследования',gwhy:'Кастдев это метод исследования. Это ближайший род.',
+gw:[['способ получения информации','far'],['вид рекламы','alien'],['интервью с одним клиентом','narrow']],
+d:'при котором беседуют с потенциальными клиентами, чтобы выяснить их реальные проблемы',dwhy:'Разговор с клиентами о реальных проблемах отличает кастдев от других методов.',
+dw:[['при котором собирают информацию','wide','Информацию собирают и из отчётов, и из статей.'],['проводимый только по видеосвязи','narrow','Встреча лицом к лицу тоже кастдев.'],['записанный на диктофон','noise','Способ записи несуществен.']],
+tests:[['Интервью с десятью предпринимателями о том, как они ищут клиентов',1,'Беседа с потенциальными клиентами о реальных проблемах.'],['Переписка с клиентами о последней проблеме',1,'Беседа с клиентами о реальной проблеме.'],['Просмотр отчёта о продажах',0,'Разговора с клиентами нет.'],['Чтение статьи о рынке',0,'Это чужие данные, а не беседа с клиентами.']]},
+{id:'hypothesis',lv:2,c:'Гипотеза',
+g:'предположение',gwhy:'Гипотеза это предположение. Это ближайший род.',
+gw:[['высказывание','far'],['доказательство','alien'],['предположение учёного','narrow']],
+d:'о рынке или клиентах, которое нужно проверить',dwhy:'Возможность проверки отличает гипотезу от мнения и веры.',
+dw:[['о будущем компании','wide','Без проверки это может быть и мечта.'],['подтверждённое продажами','narrow','Неподтверждённая гипотеза тоже гипотеза.'],['высказанное основателем','noise','Кто сказал, для гипотезы не важно.']],
+tests:[['Предприниматели теряют клиентов из-за хаоса в CRM. Проверим интервью',1,'Предположение с возможностью проверки.'],['Если снизить цену на 20%, купят вдвое больше. Проверим тестом',1,'Предположение с возможностью проверки.'],['Выручка в ноябре 120 000',0,'Это факт, а не предположение.'],['Нужно просто верить в успех',0,'Проверить нельзя: это не гипотеза.']]},
+{id:'presale',lv:2,c:'Пресейл',
+g:'продажа',gwhy:'Пресейл это продажа. Это ближайший род.',
+gw:[['сделка','far'],['реклама','alien'],['продажа курса','narrow']],
+d:'совершаемая до того, как продукт создан',dwhy:'Момент до создания продукта отличает пресейл от обычной продажи.',
+dw:[['совершаемая с оплатой','wide','Так продаётся и готовый товар.'],['с полной предоплатой','narrow','Бывает и частичная предоплата.'],['проведённая в Telegram','noise','Место несущественно.']],
+tests:[['Бронирование места в курсе, которого ещё нет',1,'Продажа до создания продукта.'],['Предоплата за услугу, которую только готовятся запустить',1,'Продажа до создания продукта.'],['Продажа готового товара со склада',0,'Товар уже создан.'],['Опрос «интересно ли вам?»',0,'Продажи нет: никто не платит.']]},
+{id:'unit',lv:3,c:'Юнит-экономика',
+g:'расчёт',gwhy:'Юнит-экономика это расчёт. Это ближайший род.',
+gw:[['вычисление','far'],['вид налога','alien'],['расчёт по рекламе','narrow']],
+d:'показывающий, сколько бизнес зарабатывает или теряет на одном клиенте',dwhy:'Привязка к одному клиенту (единице) отличает юнит-экономику от общего учёта.',
+dw:[['показывающий финансы компании','wide','Так можно назвать и годовой отчёт.'],['только по расходам на рекламу','narrow','Исключает остальные расходы и доходы клиента.'],['оформленный в таблице','noise','Способ оформления несуществен.']],
+tests:[['Клиент приносит 3000 ₽, привлечение стоило 1000 ₽',1,'Расчёт на одного клиента.'],['Заказ приносит 500 ₽ после расходов на него',1,'Расчёт на единицу.'],['Годовой оборот всей компании 10 млн',0,'Это общая цифра, а не на единицу.'],['Список сотрудников',0,'Расчёта нет.']]},
+{id:'breakeven',lv:3,c:'Точка безубыточности',
+g:'объём продаж',gwhy:'Точка безубыточности это некоторый объём продаж. Это ближайший род.',
+gw:[['показатель','far'],['вид затрат','alien'],['объём продаж за декабрь','narrow']],
+d:'при котором доходы равны расходам и прибыль равна нулю',dwhy:'Равенство доходов и расходов отличает точку безубыточности от других объёмов.',
+dw:[['при котором есть доходы','wide','Доходы есть и в убытке, и в прибыли.'],['при котором продано ровно 100 штук','narrow','Для другого бизнеса число иное.'],['рассчитанный в Excel','noise','Инструмент несуществен.']],
+tests:[['Расходы 100 000, доходы 100 000',1,'Доходы равны расходам.'],['Продаж хватает, чтобы покрыть все расходы, прибыли нет',1,'Это и есть ноль.'],['Доходы 50 000, расходы 80 000',0,'Убыток: до точки ещё далеко.'],['Прибыль 200 000 при расходах 100 000',0,'Точку уже прошли: есть прибыль.']]},
+];
+
+// ======== Университет: «Искусство видеть суть» ========
+const UNI=[
+['Клиент',0,'Слово называет класс людей и ничего не утверждает.'],
+['Клиент оплатил заказ',1,'Здесь есть утверждение, его можно признать истинным или ложным.'],
+['Воронка продаж',0,'Называет класс, ничего не утверждает.'],
+['Конверсия выросла до 3%',1,'Утверждение о значении: суждение.'],
+['Оффер',0,'Называет класс предметов, утверждения нет.'],
+['Этот оффер слишком расплывчатый',1,'Об одном оффере утверждается признак: суждение.'],
+['Рынок онлайн-образования растёт',1,'Есть утверждение о рынке, его можно проверить.'],
+['Прибыль',0,'Называет класс, утверждения нет.']];
+const ABS=[
+{n:'Telegram',ok:'мессенджер',far:'программа',alien:'платёжная система'},
+{n:'Иван, купивший курс',ok:'клиент',far:'человек',alien:'продавец'}];
+
+// ======== Кампания 2. Режим 1 ========
+const M1B=[
+{camp:2,id:'course',lv:1,name:'Онлайн-курс',fn:{ok:'Обучать человека новому навыку и вести к результату',bad:['Рекламировать компанию эксперта','Принимать платежи']},items:[
+['Структурированные учебные материалы',1,'Набор случайных роликов это не курс: нужна последовательность.'],
+['Ведёт ученика к заданному результату',1,'Без результата это просто информация.'],
+['Записан в формате видео',0,'Бывают текстовые и аудиокурсы.'],
+['Двадцать уроков',0,'Число уроков бывает любым.'],
+['Размещён на GetCourse',0,'Платформа не определяет курс.'],
+['Обложка синего цвета',0,'Цвет не входит в суть.'],
+['Автор — известный блогер',0,'Известность автора не определяет курс.']]},
+{camp:2,id:'review',lv:1,name:'Отзыв',fn:{ok:'Показывать мнение реального клиента о купленном',bad:['Называть цену товара','Рассказывать о конкурентах']},items:[
+['Мнение клиента',1,'Без мнения клиента нет отзыва.'],
+['О том, что он реально получил или купил',1,'Мнение без опыта покупки просто слова.'],
+['Написан в три строки',0,'Длина бывает любой.'],
+['Снабжён скриншотом',0,'Скриншот повышает доверие, но отзыв существует и без него.'],
+['Оценка пять звёзд',0,'Отзыв бывает и критическим.'],
+['Опубликован в Telegram',0,'Место публикации несущественно.']]},
+{camp:2,id:'subscriber',lv:1,name:'Подписчик',fn:{ok:'Получать публикации канала или автора',bad:['Платить за товары автора','Создавать контент автора']},items:[
+['Человек, который подписался на канал',1,'Без подписки нет подписчика.'],
+['Подписался добровольно',1,'Принудительный список подписчиков не создаёт.'],
+['Аватарка с котом',0,'Внешность профиля несущественна.'],
+['Живёт в Казани',0,'Город не входит в суть.'],
+['Подписался вчера',0,'Время подписки не важно.'],
+['Включил уведомления',0,'Подписчик остаётся подписчиком и без них.']]},
+{camp:2,id:'receipt',lv:1,name:'Чек',fn:{ok:'Подтверждать факт покупки',bad:['Показывать прибыль магазина','Рекламировать товар']},items:[
+['Фиксирует факт оплаты',1,'Без факта оплаты подтверждать нечего.'],
+['Указано, что куплено и на какую сумму',1,'Без предмета и суммы подтвердить покупку нельзя.'],
+['Напечатан на термобумаге',0,'Бывают электронные чеки.'],
+['Номер 00547',0,'Номер нужен учёту, а не сути.'],
+['Белый цвет',0,'Цвет не входит в суть.'],
+['Выдан в понедельник',0,'День выдачи случаен.']]},
+{camp:2,id:'budget',lv:2,name:'Бюджет',fn:{ok:'Планировать, сколько денег поступит и на что будет потрачено',bad:['Показывать, сколько клиентов пришло','Хранить деньги компании']},items:[
+['План доходов и расходов',1,'Без плана это просто отчёт о прошлом.'],
+['Рассчитан на определённый период',1,'Без периода нельзя сравнить план с фактом.'],
+['Оформлен в таблице Excel',0,'Инструмент несуществен.'],
+['Сумма 100 000 рублей',0,'Размер бывает любым.'],
+['Составил директор',0,'Кто составил, не важно.'],
+['Распечатан на листе A4',0,'Способ хранения несуществен.']]},
+{camp:2,id:'partner',lv:2,name:'Партнёр',fn:{ok:'Приводить новых клиентов за вознаграждение',bad:['Производить товар','Проверять качество товара']},items:[
+['Рекомендует продукт своей аудитории',1,'Без рекомендации аудитории нет привлечения.'],
+['Получает вознаграждение за привлечённых клиентов',1,'Без вознаграждения это просто знакомый или поклонник.'],
+['Блогер с 50 000 подписчиков',0,'Размер аудитории у партнёров разный.'],
+['Живёт за границей',0,'Страна несущественна.'],
+['Работает через Telegram',0,'Канал бывает любым.'],
+['Получает 20% с продажи',0,'Размер процента меняется. Суть в самом вознаграждении.']]},
+{camp:2,id:'support',lv:2,name:'Поддержка клиентов',fn:{ok:'Помогать клиентам решать вопросы в процессе и после покупки',bad:['Находить новых клиентов','Устанавливать цены']},items:[
+['Отвечает на вопросы клиентов',1,'Без ответов это просто вывеска.'],
+['Помогает решить возникшую трудность',1,'Если только отвечать, не решая, клиенту не помогли.'],
+['Работает через чат в Telegram',0,'Каналов связи много.'],
+['Отвечает до 18:00',0,'График бывает любым.'],
+['В команде три сотрудника',0,'Размер команды не входит в суть.'],
+['У бота имя Алиса',0,'Имя бота несущественно.']]},
+{camp:2,id:'wom',lv:2,name:'Сарафанное радио',fn:{ok:'Приводить новых клиентов через рекомендации довольных людей',bad:['Показывать рекламу по телевизору','Снижать цены']},items:[
+['Один человек советует продукт другому',1,'Без совета нет сарафанного радио.'],
+['Совет даётся добровольно, а не за рекламную плату',1,'Оплаченная рекомендация это уже реклама.'],
+['Совет дан в мессенджере',0,'Канал бывает любым.'],
+['Это произошло вечером',0,'Время случайно.'],
+['К совету приложили фото',0,'Фото не входит в суть.'],
+['Люди знакомы со школы',0,'Откуда знакомы, не важно.']]},
+{camp:2,id:'positioning',lv:3,name:'Позиционирование',fn:{ok:'Определять, чем предложение выделяется среди альтернатив в представлении клиента',bad:['Рассчитывать налоги','Хранить данные о продажах']},items:[
+['Определяет место продукта среди альтернатив',1,'Без сравнения с альтернативами нечего позиционировать.'],
+['Закрепляется в представлении клиента',1,'Позиция существует только в голове клиента.'],
+['Логотип компании',0,'Логотип лишь один из способов проявления.'],
+['Слоган на красном фоне',0,'Оформление не определяет позицию.'],
+['Написано на главной странице',0,'Место записи не входит в суть.'],
+['Придумал дизайнер',0,'Кто придумал, не важно.']]},
+{camp:2,id:'retention',lv:3,name:'Удержание',fn:{ok:'Показывать, какая доля клиентов остаётся с компанией со временем',bad:['Показывать, сколько клиентов пришло впервые','Показывать цену привлечения клиента']},items:[
+['Доля клиентов, оставшихся через какое-то время',1,'Без доли и времени нет показателя удержания.'],
+['Измеряется за определённый период',1,'Без периода нельзя сказать, много это или мало.'],
+['Показана на красном графике',0,'Вид графика не меняет смысл.'],
+['Посчитана в Excel',0,'Инструмент несуществен.'],
+['Равна 40%',0,'Значение у каждого бизнеса своё.'],
+['Данные взяты из CRM',0,'Источник данных не определяет понятие.']]},
+];
+
+// ======== Кампания 2. Режим 2 ========
+const M2B=[
+{camp:2,id:'mailing',lv:1,c:'Рассылка',
+g:'способ общения с клиентами',gwhy:'Рассылка это способ общения с клиентами. Это ближайший род.',
+gw:[['действие','far'],['способ оплаты','alien'],['способ общения по электронной почте','narrow']],
+d:'при котором одно сообщение отправляется сразу многим подписчикам',dwhy:'Одно сообщение многим людям отличает рассылку от личной переписки.',
+dw:[['при котором клиенту отправляют сообщение','wide','Так можно описать и личное письмо.'],['при котором сообщение отправляют по электронной почте','narrow','Рассылка в Telegram-боте тоже рассылка.'],['при котором письмо написано вечером','noise','Время написания несущественно.']],
+tests:[['Письмо с новостями всем подписчикам',1,'Одно сообщение многим.'],['Сообщение в Telegram-боте всем подписанным',1,'Одно сообщение многим.'],['Личное сообщение одному клиенту',0,'Получатель один.'],['Телефонный звонок клиенту',0,'Это разговор, а не рассылка.']]},
+{camp:2,id:'bonus',lv:1,c:'Бонус',
+g:'дополнение к предложению',gwhy:'Бонус дополняет основное предложение. Это ближайший род.',
+gw:[['часть предложения','far'],['налог','alien'],['электронная книга в подарок','narrow']],
+d:'которое клиент получает без отдельной оплаты',dwhy:'Отсутствие отдельной оплаты отличает бонус от платного дополнения.',
+dw:[['которое клиент получает вместе с покупкой','wide','Вместе с покупкой клиент получает и основной продукт, а он платный.'],['в виде файла','narrow','Бонус бывает и консультацией.'],['красиво оформленное','noise','Оформление несущественно.']],
+tests:[['Шаблон в подарок к курсу',1,'Дополнение без отдельной платы.'],['Бесплатная консультация к услуге',1,'Дополнение без отдельной платы.'],['Сам курс, за который заплатил клиент',0,'Это основной продукт, он платный.'],['Расширенный тариф за доплату',0,'Это платное дополнение.']]},
+{camp:2,id:'competitor',lv:1,c:'Конкурент',
+g:'участник рынка',gwhy:'Конкурент это участник рынка. Это ближайший род.',
+gw:[['экономический субъект','far'],['потребитель','alien'],['компания из той же страны','narrow']],
+d:'предлагающий клиенту решение той же проблемы',dwhy:'Решение той же проблемы для того же клиента отличает конкурента от других игроков.',
+dw:[['работающий на том же рынке','wide','Сюда попадают и поставщики, которые клиенту не альтернатива.'],['с таким же названием продукта','narrow','Альтернатива с другим названием тоже конкурент.'],['расположенный в другом городе','noise','Город несуществен.']],
+tests:[['Другая онлайн-школа английского для тех же учеников',1,'Решает ту же проблему.'],['Репетитор, которого клиент выбирает вместо курса',1,'Альтернативное решение той же проблемы.'],['Поставщик, продающий вам материалы',0,'Он не предлагает клиенту решение вместо вашего.'],['Ваш собственный клиент',0,'Клиент не предлагает решение.']]},
+{camp:2,id:'segment',lv:2,c:'Сегмент',
+g:'группа клиентов',gwhy:'Сегмент это группа клиентов. Это ближайший род.',
+gw:[['совокупность людей','far'],['вид товара','alien'],['группа студентов','narrow']],
+d:'выделенная по общему признаку: проблеме или ситуации',dwhy:'Общий признак отличает сегмент от случайного набора людей.',
+dw:[['любая группа людей','wide','Сюда попадает и случайная толпа.'],['выделенная только по возрасту','narrow','Возраст лишь один из признаков.'],['названная красивым словом','noise','Название несущественно.']],
+tests:[['Владельцы малого бизнеса, у которых упал поток заявок',1,'Общая ситуация и проблема.'],['Студенты, которые готовятся к собеседованию на английском',1,'Общая ситуация.'],['Все люди мира',0,'Общего признака нет.'],['Случайные прохожие на вокзале',0,'Общего признака нет.']]},
+{camp:2,id:'channel',lv:2,c:'Канал привлечения',
+g:'способ привлечения клиентов',gwhy:'Канал это способ приводить клиентов. Это ближайший род.',
+gw:[['способ','far'],['способ оплаты','alien'],['реклама в Instagram','narrow']],
+d:'через который регулярно приходят новые клиенты',dwhy:'Регулярный приход клиентов отличает канал от разового случая.',
+dw:[['связанный с клиентами','wide','Клиентов касается и поддержка. Но она не приводит новых.'],['платный','narrow','Бесплатные каналы (контент, рекомендации) тоже каналы.'],['придуманный маркетологом','noise','Кто придумал, не важно.']],
+tests:[['Telegram-канал, из которого приходят заявки',1,'Регулярный приход клиентов.'],['Партнёры, которые рекомендуют за процент',1,'Регулярный приход клиентов.'],['Банковский счёт компании',0,'Клиентов не приводит.'],['Склад с товаром',0,'Клиентов не приводит.']]},
+{camp:2,id:'upsell',lv:2,c:'Апсейл',
+g:'дополнительная продажа',gwhy:'Апсейл это продажа ещё одного предложения. Это ближайший род.',
+gw:[['продажа','far'],['скидка','alien'],['продажа курса','narrow']],
+d:'расширенного или более дорогого варианта тому, кто уже купил',dwhy:'Продажа расширенного варианта уже купившему отличает апсейл от первой продажи.',
+dw:[['второго продукта кому-то','wide','Так можно назвать и продажу новому клиенту.'],['совершаемая по телефону','narrow','Апсейл бывает и на сайте.'],['сделанная в пятницу','noise','День недели несуществен.']],
+tests:[['Купил базовый тариф, предложили VIP',1,'Расширенный вариант тому, кто уже купил.'],['После курса предложили расширенную программу',1,'Расширенный вариант тому, кто уже купил.'],['Первая продажа новому клиенту',0,'Клиент ещё ничего не покупал.'],['Возврат денег клиенту',0,'Это не продажа.']]},
+{camp:2,id:'metric',lv:2,c:'Метрика',
+g:'показатель',gwhy:'Метрика это показатель. Это ближайший род.',
+gw:[['величина','far'],['документ','alien'],['показатель роста продаж','narrow']],
+d:'выражаемый числом и отражающий состояние бизнеса',dwhy:'Числовое выражение отличает метрику от мнения.',
+dw:[['отражающий мнение руководителя','wide','Мнение числом не выражено.'],['выражаемый процентом','narrow','Метрика бывает и в рублях, и в штуках.'],['записанный в таблице','noise','Способ записи несуществен.']],
+tests:[['Конверсия 3%',1,'Число, отражающее состояние бизнеса.'],['Число заявок за неделю',1,'Число, отражающее состояние бизнеса.'],['Мне кажется, дела идут хорошо',0,'Числа нет.'],['Название компании',0,'Не число и не состояние.']]},
+{camp:2,id:'mvp',lv:3,c:'MVP',
+g:'версия продукта',gwhy:'MVP это версия продукта. Это ближайший род.',
+gw:[['продукт','far'],['метод рекламы','alien'],['приложение с тремя функциями','narrow']],
+d:'минимальная, достаточная для проверки главной гипотезы',dwhy:'Минимальность и цель проверки отличают MVP от полного продукта.',
+dw:[['которую можно показать клиенту','wide','Показать можно и полный продукт.'],['сделанная только в виде сайта','narrow','MVP бывает и ручной услугой.'],['названная «бета»','noise','Название несущественно.']],
+tests:[['Telegram-канал с ручной услугой, чтобы проверить спрос',1,'Минимум для проверки гипотезы.'],['Страница с описанием и кнопкой предоплаты',1,'Минимум для проверки гипотезы.'],['Полная платформа с 30 функциями за год работы',0,'Это не минимум.'],['Логотип и презентация без продукта',0,'Проверить гипотезу про продукт нечем.']]},
+{camp:2,id:'valueprop',lv:3,c:'Ценностное предложение',
+g:'обещание клиенту',gwhy:'Ценностное предложение это обещание клиенту. Это ближайший род.',
+gw:[['сообщение','far'],['документ','alien'],['слоган','narrow']],
+d:'о результате, который клиент получит',dwhy:'Обещание результата отличает ценностное предложение от описания компании.',
+dw:[['о том, что компания продаёт','wide','Описание товара не обещает результат клиенту.'],['показанное в рекламном видео','narrow','Предложение бывает и в тексте.'],['набранное красивым шрифтом','noise','Шрифт несуществен.']],
+tests:[['За 14 дней получите 10 заявок',1,'Обещан результат клиенту.'],['Вы перестанете терять клиентов за месяц',1,'Обещан результат клиенту.'],['Мы лучшая компания на рынке',0,'Результата для клиента нет.'],['Наш офис на пятом этаже',0,'К результату клиента не относится.']]},
+];
+
+
+</script>
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- сохранение ---------- */
+const KEY='signal-noise-biz-v2';
+const def=()=>({camp:1,xp2:0,c1done:false,xp:0,m1:{},m2:{},uni:{stars:0,best:0},journal:{},badges:{},streak:{last:'',n:0},daily:{date:'',score:0},
+  set:{sound:true,theme:'auto',motion:false},st:{feat:0,drill:0,blitz:0,perfect:0,daily:0},seen:false});
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null}
+let S=def();
+(function(){const l=load();if(l&&typeof l==='object'){S=Object.assign(def(),l);S.set=Object.assign(def().set,l.set||{});S.st=Object.assign(def().st,l.st||{});S.streak=Object.assign(def().streak,l.streak||{});S.daily=Object.assign(def().daily,l.daily||{})}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- утилиты ---------- */
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){r=r||Math.random;const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+const yest=()=>{const d=new Date();d.setDate(d.getDate()-1);return dkey(d)};
+const TIERS={};[M1,M2].concat(typeof M1B!=='undefined'?[M1B,M2B]:[]).forEach(a=>a.forEach(x=>{TIERS[x.id]=x.lv}));
+[M1,M2].concat(typeof M1B!=='undefined'?[M1B,M2B]:[]).forEach(a=>{for(let i=a.length-1;i>=0;i--){const t=TIERS[a[i].id];if(!t)a.splice(i,1);else a[i].lv=t}});
+const A1=M1.concat(typeof M1B!=='undefined'?M1B:[]),A2=M2.concat(typeof M2B!=='undefined'?M2B:[]);
+const byId1=Object.fromEntries(A1.map(o=>[o.id,o])),byId2=Object.fromEntries(A2.map(c=>[c.id,c]));
+let CM1=[],CM2=[];
+const XP=()=>S.camp===2?S.xp2:S.xp,xk=()=>S.camp===2?'xp2':'xp';
+function checkC1(){if(S.c1done)return false;const ok=(ONLY==='m1'?A1:ONLY==='m2'?A2:A1.concat(A2)).filter(x=>(x.camp||1)===1).every(x=>{const r=(x.fn?S.m1:S.m2)[x.id];return r&&r.stars>0});if(ok){S.c1done=true;S.c1date=today();return true}return false}
+function setCamp(){if(S.camp===2&&!S.c1done)S.camp=1;const c=S.camp===2?2:1;CM1=ONLY==='m2'?[]:A1.filter(o=>(o.camp||1)===c);CM2=ONLY==='m1'?[]:A2.filter(o=>(o.camp||1)===c);
+  RANKS=(c===2?RK2:RK1).map(r=>[Math.round(r[0]*(ONLY?0.55:1)),r[1]]);RC=c===2?RC2:RC1;RSUB=c===2?RSUB2:RSUB1;RDESC=c===2?RDESC2:RDESC1}
+function switchCamp(c){if(c===2&&!S.c1done){toast('Кампания 2 откроется, когда в кампании 1 будет хотя бы по одной звезде в каждом задании');return}
+  S.camp=c;profSel=-1;setCamp();save();render();toast('Кампания '+c)}
+function campSw(){const lk=!S.c1done;return '<div class="cswitch" role="group" aria-label="Кампания"><button class="'+(S.camp!==2?'on':'')+'" data-act="camp" data-c="1">Кампания 1</button><button class="'+(S.camp===2?'on':'')+(lk?' lk':'')+'" data-act="camp" data-c="2">'+(lk?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg> ':'')+'Кампания 2</button></div>'}
+
+/* ---------- ранги ---------- */
+const RK1=[[0,'Космическая пыль'],[170,'Искра сознания'],[500,'Звезда'],[1050,'Созвездие'],[1850,'Галактика сути'],[2800,'Вселенский Разум']];
+const RK2=[[0,'Искатель'],[130,'Наблюдатель'],[400,'Маяк'],[870,'Призма'],[1500,'Древо смыслов'],[2100,'Ядро сути']];
+let RANKS=RK1;
+function rankInfo(){let i=0;RANKS.forEach((r,k)=>{if(XP()>=r[0])i=k});const cur=RANKS[i],nx=RANKS[i+1];
+  return{name:cur[1],i,next:nx?nx[0]:null,pct:nx?Math.round((XP()-cur[0])/(nx[0]-cur[0])*100):100,nname:nx?nx[1]:''}}
+
+/* ---------- построение вопросов ---------- */
+function defText(c){return cap(c.c)+' — это '+c.g+glue(c.d)+'.'}
+function glue(d){
+  if(d[0]===',')return ', '+d.slice(1).trim();
+  const w=d.split(/\s+/)[0];
+  if(/^(с|со|о|об|в|во|для|из|на|без|хотя)$/.test(w)||/ого$/.test(w))return ' '+d;
+  return ', '+d}
+const clean=d=>d[0]===','?d.slice(1).trim():d;
+function qFeat(o,i){const it=o.items[i];
+  return{key:'f|'+o.id+'|'+i,type:'bin',tag:'Признак',ctx:o.name,sub:'Главная функция: '+o.fn.ok.toLowerCase()+'.',
+    text:it[0],labels:[['Шум','Предмет останется собой'],['Суть','Без этого предмет перестанет быть собой']],correct:it[1]?1:0,why:it[2],ask:'Мысленно уберите признак. Предмет сохранит главную функцию?'}}
+function qFn(o){const h=HFN[o.id];
+  const bad=h?h.map(x=>({t:x[0],ok:0,kind:x[1],why:x[2]})):o.fn.bad.map(t=>({t,ok:0,kind:'bad',why:'Не относится к назначению этого предмета.'}));
+  const opts=shuffle([{t:o.fn.ok,ok:1,kind:'ok',why:'Это и есть главная функция: от неё зависит, какие признаки существенны.'}].concat(bad));
+  return{key:'n|'+o.id,type:'choice',tag:'Главная функция',ctx:o.name,sub:'Среди вариантов есть функции соседних понятий, побочные функции и следствия. Выберите ту, без которой предмет перестаёт быть собой.',text:'Какая главная функция у понятия «'+o.name.toLowerCase()+'»?',opts}}
+function qGenus(c){const h=HGEN[c.id]||[];
+  const wr=c.gw.filter(g=>g[1]!=='alien').map(g=>({t:g[0],ok:0,kind:g[1],why:GWHY[g[1]]})).concat(h.map(x=>({t:x[0],ok:0,kind:x[1],why:x[2]})));
+  const opts=shuffle([{t:c.g,ok:1,kind:'ok',why:c.gwhy}].concat(wr));
+  return{key:'g|'+c.id,type:'choice',tag:'Род',ctx:c.c,sub:'Среди вариантов есть слишком общие роды, виды, соседние понятия и связанные слова. Выберите ближайший род: самый узкий класс, куда входит всё понятие.',text:cap(c.c)+' — это …',opts}}
+function qDiff(c){const opts=shuffle([{t:clean(c.d),ok:1,kind:'ok',why:c.dwhy}].concat(c.dw.map(d=>({t:clean(d[0]),ok:0,kind:d[1],why:d[2]}))));
+  return{key:'d|'+c.id,type:'choice',tag:'Видовое отличие',ctx:c.c,sub:'Род: '+c.g+'. Выберите признак, который отделяет понятие от остальных видов этого рода.',text:cap(c.c)+' — это '+c.g+' …',opts}}
+function qTest(c,i){const t=c.tests[i];
+  return{key:'t|'+c.id+'|'+i,type:'bin',tag:'Проверка в обе стороны',ctx:c.c,sub:'Определение: '+defText(c),
+    text:t[0],labels:[['Подходит','Входит в понятие'],['Не подходит','Не входит в понятие']],correct:t[1]?0:1,why:t[2],ask:'Сверьте пример с определением: есть род и есть отличие?'}}
+function qUni(i){const u=UNI[i];return{key:'u|'+i,type:'bin',tag:'Понятие или суждение',ctx:'Университет',sub:'Понятие называет класс. Суждение что-то утверждает.',text:u[0],labels:[['Понятие','Называет класс предметов'],['Суждение','Что-то утверждает']],correct:u[1],why:u[2]}}
+function qAbs(i){const a=ABS[i];const opts=shuffle([{t:a.ok,ok:1,kind:'ok',why:'Это ближайший класс: он показывает суть предмета.'},{t:a.far,ok:0,kind:'far',why:GWHY.far},{t:a.alien,ok:0,kind:'alien',why:'«'+a.n+'» не относится к этому классу.'}]);
+  return{key:'a|'+i,type:'choice',tag:'Абстрагирование',ctx:a.n,sub:'От единичного предмета к классу: выберите ближайший.',text:'К какому классу ближайше относится «'+a.n+'»?',opts}}
+function qFromKey(k){try{const p=k.split('|');
+  if(p[0]==='f'){const o=byId1[p[1]];return o&&o.items[+p[2]]?qFeat(o,+p[2]):null}
+  if(p[0]==='u')return UNI[+p[1]]?qUni(+p[1]):null;
+  if(p[0]==='a')return ABS[+p[1]]?qAbs(+p[1]):null;
+  if(p[0]==='n'){const o=byId1[p[1]];return o?qFn(o):null}
+  if(p[0]==='u')return UNI[+p[1]]?qUni(+p[1]):null;
+  if(p[0]==='a')return ABS[+p[1]]?qAbs(+p[1]):null;
+  if(p[0]==='a')return ABS[+p[1]]?qAbs(+p[1]):null;
+  const c=byId2[p[1]];if(!c)return null;
+  if(p[0]==='t')return c.tests[+p[2]]?qTest(c,+p[2]):null;
+  if(p[0]==='g')return qGenus(c);if(p[0]==='d')return qDiff(c)}catch(e){}return null}
+
+/* ---------- звук ---------- */
+let AC=null;
+function beep(ok){if(!S.set.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+  o.type='sine';o.frequency.setValueAtTime(ok?660:200,t);if(ok)o.frequency.setValueAtTime(880,t+.09);
+  g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.21)}catch(e){}}
+
+/* ---------- состояние экрана ---------- */
+let scr='hub',R=null,timers=[];
+const clearT=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
+function go(s){clearT();scr=s;if(s==='uni'){uniIntro=true;uniRoom='hall'}if(s==='profile'){fresh=true;profSel=-1}render();window.scrollTo(0,0)}
+const stars=n=>'<span class="stars" aria-label="Звёзд: '+n+' из 3">'+[1,2,3].map(i=>'<span class="'+(i<=n?'on':'')+'">★</span>').join('')+'</span>';
+const live=t=>{$('#live').textContent=t};
+
+/* ---------- верхняя панель ---------- */
+function uniScene(){let st='';[[20,16],[54,30],[250,20],[276,44],[232,60],[38,70],[96,12],[200,14]].forEach((p,k)=>{st+='<circle class="tws" style="animation-delay:-'+(k*.4)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(1+k%2*.6)+'"/>'});
+  let col='';for(let k=0;k<6;k++)col+='<rect x="'+(101+k*17.6)+'" y="62" width="7" height="30" rx="1.5"/>';
+  return '<svg class="scene" viewBox="0 0 300 120" aria-hidden="true"><defs><linearGradient id="scg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bg)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--violet) 38%,var(--bg))"/></linearGradient></defs>'+
+  '<rect width="300" height="120" fill="url(#scg)"/>'+st+'<ellipse cx="150" cy="205" rx="240" ry="112" class="hor"/>'+
+  '<g class="bld"><polygon points="92,54 150,26 208,54"/><rect x="92" y="54" width="116" height="7"/>'+col+'<rect x="88" y="92" width="124" height="5"/><rect x="82" y="97" width="136" height="5"/></g>'+
+  '<circle cx="150" cy="44" r="6" class="win"/>'+
+  '<g class="cap"><polygon points="150,8 176,17 150,26 124,17"/><path d="M138 21 V30 Q150 36 162 30 V21 L150 26Z"/><path d="M174 18 V30" stroke="var(--gold)" stroke-width="1.6"/></g>'+
+  '<g class="pin" transform="translate(16 94)"><path d="M0 -14 C-7 -14 -10 -9 -10 -5 C-10 2 0 12 0 12 C0 12 10 2 10 -5 C10 -9 7 -14 0 -14Z"/><circle cx="0" cy="-5" r="3.5"/></g></svg>'}
+const TICON={auto:'А',dark:'☾',light:'☀',ny:'❄'};
+function renderTop(){const r=rankInfo();
+  $('#top').innerHTML='<button class="logo" data-act="hub" aria-label="На главную"><i></i>СИГНАЛ И ШУМ</button>'+
+  '<button class="chip chipb" data-act="profile" title="Открыть профиль">'+esc(r.name)+' · '+XP()+' XP</button>'+
+  '<button class="ibtn" data-act="theme" aria-label="Сменить тему" title="Тема">'+TICON[S.set.theme]+'</button>'+
+  '<button class="ibtn" data-act="help" aria-label="Как играть">?</button>'+
+  '<button class="ibtn" data-act="settings" aria-label="Настройки">⚙</button>'}
+
+/* ---------- экраны ---------- */
+function totalStars(m){return (m==='m1'?CM1:CM2).reduce((a,x)=>a+((S[m][x.id]||{}).stars||0),0)}
+function camp(m,h,s,total,hue){const st=totalStars(m),pct=Math.round(st/total*100);
+  return '<button class="camp" data-act="'+m+'"><span class="planet big" style="--h:'+hue+'"></span><span class="ct"><small class="tag">Основная игра</small><b>'+h+'</b><span class="cd2">'+s+'</span><span class="meter"><i style="width:'+pct+'%"></i></span><span class="cs">★ '+st+' из '+total+'</span></span><span class="go">Играть →</span></button>'}
+function vHub(){const jn=Object.keys(S.journal).length,bn=Object.keys(S.badges).length,r=rankInfo(),dn=S.daily.date===today();
+  return '<div class="hero"><h1>Отделяй суть от шума</h1><p>Тренажёр логики по теме «Понятие». Существенное: без чего предмет не выполняет главную функцию или перестаёт быть собой. Всё остальное шум. Главную функцию и ближайший род нужно отличать от соседних понятий, побочных свойств и следствий.</p></div>'+
+  '<div class="hubcols"><section>'+
+  campSw()+(S.c1done&&S.camp!==2&&!S.c2seen?'<div class="card c1ok"><b>Кампания 1 пройдена.</b> Откройте кампанию 2: новые предметы и понятия, новые ранги. Или переигрывайте кампанию 1.</div>':'')+'<div class="sec"><h2>Основные игры</h2><span>кампания '+S.camp+'</span></div><div class="camps">'+
+  camp('m1','Удали признак','Уберите признак мысленно: предмет остался собой? '+CM1.length+' предметов и понятий.',CM1.length*3,205)+
+  camp('m2','Сборка понятия','Ближайший род, видовое отличие, проверка в обе стороны. '+CM2.length+' понятий.',CM2.length*3,310)+'</div>'+
+  '<div class="sec"><h2>Тренировки</h2><span>короткие режимы</span></div><div class="grid">'+
+  tile('blitz','Блиц','60 секунд, быстрые вопросы, комбо','Рекорд: '+S.st.blitz)+
+  tile('daily','Сигнал дня','8 вопросов, новые каждый день',(dn?'Пройден · ':'')+'Серия: '+S.streak.n+' дн.')+
+  tile('journal','Журнал ошибок','Разбор заданий с ошибкой',jn+' записей')+
+  tile('awards','Награды','Значки за точность и постоянство',bn+'/'+BADGES.length)+'</div></section>'+
+  '<aside class="stack"><button class="side uni" data-act="uni">'+uniScene()+'<span class="sb"><small class="tag">Локация · колонка знаний</small><h3>Университет</h3><span>Как из вещи получается понятие: эскиз предмета мысли и рентген мысли.</span><span class="big">Войти →</span></span></button>'+
+  '<button class="side" data-act="profile"><small class="tag">Профиль</small><h3>'+esc(r.name)+'</h3><span class="meter"><i style="width:'+r.pct+'%"></i></span><span class="big">'+XP()+' XP · открыть →</span></button></aside></div>'}
+function tile(act,h,s,b){return '<button class="tile" data-act="'+act+'"><h3>'+h+'</h3><small>'+s+'</small><span class="big">'+b+'</span></button>'}
+
+function vMap(m){const list=m==='m1'?CM1:CM2;let h='<div class="hero"><h1>'+(m==='m1'?'Удали признак':'Сборка понятия')+'</h1><p>'+
+  (m==='m1'?'Сначала выберите главную функцию, потом отнесите каждый признак к сути или шуму.':'Выберите род, видовое отличие, затем проверьте определение на четырёх примерах.')+' Звёзды за точность.</p></div>';
+  [1,2,3].forEach(lv=>{const a=list.filter(x=>x.lv===lv);h+='<div class="sec"><h2>'+LEVELS[lv]+'</h2><span>'+a.length+' заданий</span></div><div class="grid">'+
+    a.map(x=>{const rec=S[m][x.id]||{stars:0};const nm=m==='m1'?x.name:x.c;
+      return '<button class="mis" data-act="'+m+'" data-id="'+x.id+'"><span class="planet" style="--h:'+(hash(x.id)%360)+'"></span><span style="min-width:0"><b>'+esc(nm)+'</b>'+stars(rec.stars||0)+'</span></button>'}).join('')+'</div>'});
+  return h}
+
+/* игровой раннер */
+function startRun(cfg){clearT();R=Object.assign({i:0,res:[],streak:0,xp:0,hint:false,locked:false,scale:1},cfg);go('play');if(R.kind==='blitz')startTimer()}
+function startTimer(){R.t0=Date.now();R.left=R.limit;timers.push(setInterval(()=>{const left=Math.max(0,R.limit-(Date.now()-R.t0)/1000);R.left=left;const b=$('.timer>i');if(b)b.style.width=(left/R.limit*100)+'%';const c=$('#tl');if(c)c.textContent=Math.ceil(left)+' с';if(left<=0){finish()}},250))}
+function curQ(){return R.steps[R.i]}
+function vPlay(){const q=curQ(),n=R.steps.length,a=R.res[R.i],blitz=R.kind==='blitz';
+  let h='<div class="play-head"><button class="ibtn" data-act="back" aria-label="Выйти">←</button><div class="t">'+esc(R.title)+'</div>'+
+    (blitz?'<span id="tl" class="chip">'+Math.ceil(R.left||R.limit)+' с</span>':'<span class="chip">'+(R.i+1)+'/'+n+'</span>')+'</div>';
+  h+=blitz?'<div class="row" style="margin-bottom:14px"><div class="timer"><i style="width:'+((R.left||R.limit)/R.limit*100)+'%"></i></div><span class="combo">'+(R.streak>1?'×'+R.streak:'')+'</span></div>':'<div class="prog"><i style="width:'+(R.i/n*100)+'%"></i></div>';
+  h+='<div class="card"><div class="ctx"><span class="k">'+esc(q.tag)+'</span><span class="n">'+esc(q.ctx)+'</span>'+(q.sub?'<span class="d">'+esc(q.sub)+'</span>':'')+'</div>';
+  h+='<div class="q">'+esc(q.text)+'</div>';
+  if(q.type==='bin'){
+    h+='<div class="two">'+q.labels.map((l,i)=>{let c='';if(a){c=i===q.correct?' ok':(a.choice===i?' no':' dim')}
+      return '<button class="ans'+c+'" data-act="ans" data-i="'+i+'"'+(a?' disabled':'')+'><b>'+(a&&i===q.correct?'✓ ':'')+(a&&a.choice===i&&i!==q.correct?'✗ ':'')+l[0]+'</b><span>'+l[1]+'</span></button>'}).join('')+'</div>'}
+  else{h+='<div class="opts">'+q.opts.map((o,i)=>{let c='',lab='';if(a){c=o.ok?' ok':(a.choice===i?' no':'');lab='<span class="lab'+(o.ok||a.choice===i?'':' m')+'">'+(o.ok?'✓ Верно':(a.choice===i?'✗ ':'')+(o.kind==='bad'?'Неверно':KIND[o.kind]))+'</span><span class="w">'+esc(o.why)+'</span>'}
+    return '<button class="opt'+c+'" data-act="ans" data-i="'+i+'"'+(a?' disabled':'')+'><span>'+esc(o.t)+'</span>'+lab+'</button>'}).join('')+'</div>'}
+  if(!a&&!blitz&&q.ask)h+=(R.hint?'<div class="hint">'+esc(q.ask)+'</div>':'<div class="row" style="margin-top:12px"><button class="btn" data-act="hint">Подсказка (−3 XP)</button></div>');
+  if(a&&!blitz){h+='<div class="fb '+(a.ok?'ok':'no')+'" role="status"><b>'+(a.ok?'Верно':'Не так')+(a.gain?' · +'+a.gain+' XP':'')+'</b>'+(q.type==='bin'?'<span>'+esc(q.why)+'</span>':'')+'</div>'+
+    '<div class="row" style="margin-top:14px"><button class="btn pri" id="nx" data-act="next">'+(R.i+1>=n?'Результат':'Дальше')+'</button></div>'}
+  h+='</div>';
+  if(R.kind==='m1')h+=zones();
+  if(R.kind==='m2')h+=builder();
+  return h}
+function zones(){const f=R.res.filter(r=>r.q.key[0]==='f');if(!f.length)return'';
+  const mk=c=>f.filter(r=>r.choice===c).map(r=>'<div class="cp'+(r.ok?'':' x')+'">'+esc(r.q.text)+'</div>').join('');
+  return '<div class="zones"><div class="zone core"><h3>Ядро: суть</h3>'+mk(1)+'</div><div class="zone noise"><h3>Шум</h3>'+mk(0)+'</div></div>'}
+function builder(){const c=byId2[R.id];const g=R.res.find(r=>r.q.key[0]==='g'),d=R.res.find(r=>r.q.key[0]==='d');
+  const hi=g?'<span class="g">'+esc(c.g)+'</span>':'<span class="e">…род…</span>';
+  const di=d?'<span class="d">'+esc(glue(c.d))+'</span>':' <span class="e">…отличие…</span>';
+  return '<div class="defn">'+esc(cap(c.c))+' — это '+hi+di+'.</div>'}
+
+function answer(i){if(!R||R.locked)return;const q=curQ();const ok=q.type==='bin'?i===q.correct:!!q.opts[i].ok;R.locked=true;
+  let gain=0;if(ok){gain=10+Math.min(R.streak,5)*2;if(R.hint)gain=Math.max(0,gain-3);R.streak++}else{R.streak=0}
+  if(R.kind==='blitz')gain=ok?6:0;
+  if(R.hint&&!ok){}
+  gain=Math.round(gain*R.scale);R.xp+=gain;
+  R.res[R.i]={q,choice:i,ok,gain:ok?gain:0,hint:R.hint};
+  if(ok&&q.key[0]==='f')S.st.feat++;
+  if(!ok){S.journal[q.key]=(S.journal[q.key]||0)+1}
+  else if(R.kind==='drill'&&S.journal[q.key]){delete S.journal[q.key];S.st.drill++}
+  save();beep(ok);live((ok?'Верно. ':'Не так. ')+(q.type==='bin'?q.why:''));
+  if(R.kind==='blitz'){renderTop();render();timers.push(setTimeout(()=>{if(!R||R.done)return;R.locked=false;R.i++;if(R.i>=R.steps.length)finish();else render()},ok?450:900))}
+  else{render();const b=$('#nx');if(b)b.focus()}}
+function next(){if(!R||!R.locked)return;R.locked=false;R.hint=false;R.i++;if(R.i>=R.steps.length)finish();else{render();window.scrollTo(0,0)}}
+
+function starsFor(){const res=R.res,n=res.length,ok=res.filter(r=>r.ok).length;
+  if(R.kind==='m1'||R.kind==='uni'){const a=ok/n;return a===1?3:a>=.8?2:a>=.6?1:0}
+  if(R.kind==='m2'){let s=ok===n?3:ok>=n-1?2:ok>=n-2?1:0;const d=res.find(r=>r.q.key[0]==='d');if(d&&!d.ok)s=Math.min(s,1);return s}
+  return 0}
+function finish(){if(!R||R.done)return;R.done=true;clearT();const res=R.res.filter(Boolean),ok=res.filter(r=>r.ok).length;R.ok=ok;R.total=res.length;
+  if(R.kind==='blitz'||R.kind==='daily'||R.kind==='drill'||true){}
+  if(R.kind==='uni'){R.stars=starsFor();const rec=S.uni||{stars:0,best:0};rec.stars=Math.max(rec.stars||0,R.stars);rec.best=Math.max(rec.best||0,ok);S.uni=rec;if(R.stars===3)S.st.perfect++}
+  if(R.kind==='m1'||R.kind==='m2'){R.stars=starsFor();const rec=S[R.kind][R.id]||{stars:0,best:0};rec.stars=Math.max(rec.stars||0,R.stars);rec.best=Math.max(rec.best||0,ok);S[R.kind][R.id]=rec;if(R.stars===3)S.st.perfect++}
+  if(R.kind==='blitz'){S.st.blitz=Math.max(S.st.blitz,ok)}
+  if(R.kind==='daily'){const t=today();const first=S.daily.date!==t;
+    if(first){S.streak.n=S.streak.last===yest()?S.streak.n+1:1;S.streak.last=t;S.daily={date:t,score:ok};S.st.daily++;R.bonus=20;R.xp+=20}
+    else{S.daily.score=Math.max(S.daily.score,ok)}}
+  S[xk()]+=R.xp;if(R.kind==='m1'||R.kind==='m2')R.c1new=checkC1();R.newB=checkBadges();save();renderTop();go('result')}
+
+function vResult(){const total=R.total,ok=R.ok;let h='<div class="card res">';
+  if(R.kind==='m1'||R.kind==='m2'||R.kind==='uni'){h+=stars(R.stars)+'<div class="score">'+ok+' из '+total+'</div><p class="muted">'+(R.stars===3?'Чисто: ни одной ошибки.':R.stars?'Хорошо. Разберите ошибки ниже и пройдите ещё раз.':'Пока рано. Прочтите разбор и попробуйте снова.')+'</p>'}
+  else if(R.kind==='blitz'){h+='<div class="score">'+ok+' верно из '+total+'</div><p class="muted">Рекорд: '+S.st.blitz+'</p>'}
+  else h+='<div class="score">'+ok+' из '+total+'</div>'+(R.kind==='daily'?'<p class="muted">Серия: '+S.streak.n+' дн.</p>':'');
+  h+='<div class="xp">+'+R.xp+' XP'+(R.bonus?' (бонус дня +'+R.bonus+')':'')+(R.scale<1?' · повтор даёт меньше опыта':'')+'</div>';
+  if(R.kind==='m2'){const c=byId2[R.id];h+='<div class="defn" style="width:100%;text-align:left"><span class="e">Итоговое определение</span><br>'+esc(defText(c).replace(cap(c.c),cap(c.c)))+(c.note?'<br><span class="e">'+esc(c.note)+'</span>':'')+'</div>'}
+  if(R.newB&&R.newB.length)h+='<div class="chip">Новая награда: '+R.newB.map(b=>esc(b.n)).join(', ')+'</div>';
+  const bad=R.res.filter(r=>r&&!r.ok);
+  if(bad.length)h+='<div class="mist"><h3>Разбор ошибок</h3>'+bad.slice(0,10).map(r=>'<div><b>'+esc(r.q.ctx)+'.</b> '+esc(r.q.text)+'<br><span class="muted">'+esc(why(r.q))+'</span></div>').join('')+'</div>';
+  if(R.c1new)h+='<div class="card c1ok"><h3>Кампания 1 пройдена</h3><p class="muted">В каждом задании есть звезда. Выберите дальше:</p><div class="row" style="justify-content:center"><button class="btn pri" data-act="camp" data-c="2" data-seen="1">Начать кампанию 2</button><button class="btn" data-act="hub">Остаться в кампании 1</button></div></div>';
+  h+='<div class="row" style="justify-content:center">'+(R.again?'<button class="btn pri" data-act="again">Ещё раз</button>':'')+(R.nextId?'<button class="btn" data-act="nextm">Следующее задание</button>':'')+'<button class="btn" data-act="'+(R.back||'hub')+'">'+(R.backName||'На главную')+'</button></div></div>';
+  return h}
+function why(q){if(q.type==='bin')return(q.correct===1&&q.labels[1][0]==='Суть'?'Это суть. ':q.labels[0][0]==='Шум'&&q.correct===0?'Это шум. ':'')+q.why;
+  const o=q.opts.find(o=>o.ok);return 'Верно: '+o.t+'. '+o.why}
+
+/* ---------- режимы ---------- */
+function startM1(id,again){const o=byId1[id];const idx=CM1.indexOf(o);const rec=S.m1[id];
+  const steps=[qFn(o)].concat(shuffle(o.items.map((_,i)=>i)).map(i=>qFeat(o,i)));
+  startRun({kind:'m1',id,title:o.name,steps,scale:(rec&&rec.stars)?0.25:1,again:()=>startM1(id),nextId:CM1[idx+1]&&CM1[idx+1].id,next:()=>startM1(CM1[idx+1].id),back:'m1',backName:'К карте'})}
+function startM2(id){const c=byId2[id];const idx=CM2.indexOf(c);const rec=S.m2[id];
+  const steps=[qGenus(c),qDiff(c)].concat(shuffle([0,1,2,3]).map(i=>qTest(c,i)));
+  startRun({kind:'m2',id,title:c.c,steps,scale:(rec&&rec.stars)?0.25:1,again:()=>startM2(id),nextId:CM2[idx+1]&&CM2[idx+1].id,next:()=>startM2(CM2[idx+1].id),back:'m2',backName:'К карте'})}
+function allBin(){const a=[];CM1.forEach(o=>o.items.forEach((_,i)=>a.push(qFeat(o,i))));CM2.forEach(c=>c.tests.forEach((_,i)=>a.push(qTest(c,i))));return a}
+function startBlitz(){const steps=shuffle(allBin()).slice(0,80).map(q=>Object.assign({},q,{ask:null}));
+  startRun({kind:'blitz',title:'Блиц · 60 секунд',steps,limit:60,again:startBlitz})}
+function startDaily(){const t=today(),r=rng(hash('sn'+S.camp+t));
+  const f=shuffle(CM1.flatMap(o=>o.items.map((_,i)=>[o,i])),r).slice(0,3).map(([o,i])=>qFeat(o,i));
+  const cs=shuffle(CM2,r);const ts=cs.slice(0,2).map(c=>qTest(c,Math.floor(r()*4)));
+  const g=qGenus(cs[2]),d=qDiff(cs[3]),fn=qFn(shuffle(CM1,r)[0]);
+  const steps=shuffle([...f,...ts,g,d,fn],r);
+  startRun({kind:'daily',title:'Сигнал дня · '+t.split('-').reverse().join('.'),steps,scale:S.daily.date===t?0.25:1})}
+function startUni(){const steps=shuffle(UNI.map((_,i)=>qUni(i)).concat([qAbs(0),qAbs(1)]));
+  startRun({kind:'uni',id:'uni',title:'Проверка: вещь и понятие',steps,scale:(S.uni&&S.uni.stars)?0.25:1,again:startUni,back:'uni',backName:'В университет'})}
+function startDrill(){const qs=shuffle(Object.keys(S.journal)).map(k=>{const q=qFromKey(k);if(!q)delete S.journal[k];return q}).filter(Boolean).slice(0,10);save();
+  if(!qs.length){go('journal');return}
+  startRun({kind:'drill',title:'Работа над ошибками',steps:qs,scale:.5,back:'journal',backName:'К журналу',again:startDrill})}
+
+function vJournal(){const ks=Object.keys(S.journal);let h='<div class="hero"><h1>Журнал ошибок</h1><p>Сюда попадают задания с ошибкой. Верный ответ в режиме разбора убирает запись.</p></div>';
+  if(!ks.length)return h+'<div class="card"><p>Ошибок нет. Начните с любого режима: журнал заполнится сам.</p></div>';
+  h+='<div class="row" style="margin-bottom:14px"><button class="btn pri" data-act="drill">Разобрать ('+Math.min(10,ks.length)+')</button></div><div class="stack">';
+  ks.slice(0,40).forEach(k=>{const q=qFromKey(k);if(!q)return;h+='<div class="jr"><b>'+esc(q.ctx)+'</b><span>'+esc(q.text)+'</span><small>'+esc(why(q))+' · ошибок: '+S.journal[k]+'</small></div>'});
+  return h+'</div>'}
+
+/* ---------- награды ---------- */
+const BADGES=[
+ {id:'first',n:'Первый сигнал',d:'Пройдите любое задание.',f:()=>Object.keys(S.m1).length+Object.keys(S.m2).length>=1},
+ {id:'steel',n:'Чистая сталь',d:'Получите 3 звезды в задании.',f:()=>S.st.perfect>=1},
+ {id:'filter',n:'Фильтр шума',d:'50 верных ответов про признаки.',f:()=>S.st.feat>=50},
+ {id:'arch',n:'Архитектор',d:'Пройдите 5 заданий «Сборка понятия».',f:()=>Object.keys(S.m2).length>=5},
+ {id:'logic',n:'Строго по логике',d:'Три безошибочных прохождения.',f:()=>S.st.perfect>=3},
+ {id:'light',n:'Скорость света',d:'15 верных ответов в блице.',f:()=>S.st.blitz>=15},
+ {id:'day',n:'Сигнал дня',d:'Пройдите ежедневное испытание.',f:()=>S.st.daily>=1},
+ {id:'streak',n:'Три дня подряд',d:'Серия ежедневных испытаний 3 дня.',f:()=>S.streak.n>=3},
+ {id:'work',n:'Работа над ошибками',d:'10 верных ответов в разборе.',f:()=>S.st.drill>=10},
+ {id:'tour',n:'Большой обзор',d:'20 заданий с хотя бы одной звездой.',f:()=>[...Object.values(S.m1),...Object.values(S.m2)].filter(r=>r.stars>0).length>=20}];
+function checkBadges(){const n=[];BADGES.forEach(b=>{if(!S.badges[b.id]&&b.f()){S.badges[b.id]=today();n.push(b)}});return n}
+function vAwards(){return '<div class="hero"><h1>Награды</h1><p>Получено '+Object.keys(S.badges).length+' из '+BADGES.length+'.</p></div><div class="stack">'+
+  BADGES.map((b,i)=>{const on=!!S.badges[b.id];return '<div class="card bd '+(on?'on':'off')+'"><div class="ic">'+(on?'★':i+1)+'</div><div><h3>'+esc(b.n)+'</h3><p>'+esc(b.d)+'</p></div></div>'}).join('')+'</div>'}
+
+/* ---------- настройки и справка ---------- */
+let confirmReset=false;const THN={auto:'как в системе',dark:'тёмная',light:'светлая',ny:'новогодняя'};
+function vSettings(){const s=S.set,seg=(k,v,l)=>'<button class="btn" data-act="set" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(String(s[k])===String(v))+'">'+l+'</button>';
+  return '<div class="hero"><h1>Настройки</h1></div><div class="card stack"><div><h3>Звук</h3><div class="seg" style="margin-top:8px">'+seg('sound',true,'Вкл')+seg('sound',false,'Выкл')+'</div></div>'+
+  '<div><h3>Тема</h3><div class="seg" style="margin-top:8px">'+seg('theme','auto','Как в системе')+seg('theme','dark','Тёмная')+seg('theme','light','Светлая')+seg('theme','ny','Новогодняя')+'</div></div>'+
+  '<div><h3>Движение</h3><div class="seg" style="margin-top:8px">'+seg('motion',false,'Анимации')+seg('motion',true,'Без анимаций')+'</div></div>'+
+  '<div><h3>Прогресс</h3><p class="muted" style="margin:6px 0 8px">Прогресс хранится в этом браузере.</p><button class="btn" data-act="reset">'+(confirmReset?'Точно стереть? Нажмите ещё раз':'Стереть прогресс')+'</button></div></div>'}
+function helpModal(){return '<div class="ov" data-act="closehelp"><div class="modal" role="dialog" aria-modal="true" aria-label="Как играть" data-stop="1"><h2>Как играть</h2>'+
+ '<p><b>Суть и шум.</b> Признак существенен, если без него предмет не выполняет главную функцию или перестаёт быть самим собой. Цвет, цена, размер, материал и случайные следы шум. Всё зависит от функции, поэтому в каждом задании она указана.</p>'+
+ '<p><b>Определение = ближайший род + видовое отличие.</b> Типичные ошибки:</p><ul>'+
+ '<li><b>Слишком далёкий род.</b> Верно, но не ближайший.</li><li><b>Чужой род.</b> Понятие в него не входит.</li><li><b>Слишком широко.</b> Признак не отделяет от родственных.</li><li><b>Слишком узко.</b> Признак исключает часть своих.</li><li><b>Несущественный признак.</b> Шум.</li><li><b>Функция соседнего понятия.</b> Верно для другого понятия, а не для этого.</li><li><b>Побочная функция.</b> Бывает, но предмет остаётся собой и без неё.</li><li><b>Следствие.</b> Результат, а не функция.</li><li><b>Соседнее понятие.</b> Стоит рядом, а не выше: это не род.</li><li><b>Связанное слово.</b> Документ, цель, результат или инструмент, но не род.</li><li><b>Порочный круг.</b> Понятие объясняется через само себя.</li></ul>'+
+ '<p><b>Проверка в обе стороны.</b> Хорошее определение подходит ко всем предметам понятия и не подходит к посторонним.</p>'+
+ '<p class="muted">Клавиши: ← → или 1 2 для ответа, Enter для следующего вопроса.</p><div class="row"><button class="btn pri" data-act="closehelp">Понятно</button></div></div></div>'}
+
+/* ---------- Профиль ---------- */
+const RDESC1=['Мысли ещё рассеяны. Впереди первые различения.','Появились первые устойчивые различения сути и шума.','Вы отделяете суть от шума без подсказок.','Определения складываются в систему.','Вы видите устройство понятий и связи между ними.','Суть видна сразу, шум не отвлекает.'];
+const RDESC2=['Вы только начинаете искать, что в предмете главное.','Вы замечаете детали и спрашиваете, нужна ли каждая.','Ваши различения освещают путь другим понятиям.','Вы раскладываете понятие на род и отличие.','У понятий видны корни, стволы и ветви.','В понятии остаётся только главное.'];
+let RDESC=RDESC1;
+let profSel=-1,fresh=false;
+const RC1=['#9C95D8','#FF9A3C','#FFC857','#6CE5F0','#D17CFF','#FFE9A8'],RC2=['#7FD6B0','#6FB7FF','#FFB35C','#FF6FA8','#8CE05A','#C79CFF'];let RC=RC1;
+const RSUB1=['Рассеянные мысли','Первое различение','Ясный свет','Связи между понятиями','Целая система','Взгляд на суть'],RSUB2=['Первые вопросы','Внимание к деталям','Свет для других','Разложение на части','Ветви и корни','Только главное'];let RSUB=RSUB1;
+function emblem2(i,locked,sx){sx=sx||'';const id=n=>n+sx+'e'+i,C=RC2[i],cs=Math.cos,sn=Math.sin,P=Math.PI/180;
+  let s='<svg viewBox="0 0 240 240" class="embsvg e2 e2r'+i+(locked?' lk':'')+'" style="--rc:'+C+'" role="img" aria-label="Эмблема ранга: '+esc(RK2[i][1])+'"><defs>'+
+  '<radialGradient id="'+id('a')+'"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="'+C+'" stop-opacity=".55"/><stop offset="1" stop-color="'+C+'" stop-opacity="0"/></radialGradient>'+
+  '<linearGradient id="'+id('b')+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="'+C+'"/></linearGradient>'+
+  '<linearGradient id="'+id('c')+'" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="'+C+'" stop-opacity="0"/></linearGradient></defs>'+
+  '<circle cx="120" cy="120" r="108" fill="url(#'+id('a')+')" opacity=".5" class="q-pul"/>';
+  if(i===0){ /* компас */
+    s+='<circle cx="120" cy="120" r="84" fill="none" stroke="'+C+'" stroke-width="4"/><circle cx="120" cy="120" r="70" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>';
+    for(let k=0;k<24;k++){const a=k*15*P,r1=k%6===0?60:68;s+='<line x1="'+(120+r1*sn(a)).toFixed(1)+'" y1="'+(120-r1*cs(a)).toFixed(1)+'" x2="'+(120+78*sn(a)).toFixed(1)+'" y2="'+(120-78*cs(a)).toFixed(1)+'" stroke="'+C+'" stroke-width="'+(k%6===0?3:1.4)+'"/>'}
+    s+='<text x="120" y="52" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">С</text>'+
+    '<g class="q-wob"><polygon points="120,48 130,120 120,192 110,120" fill="none"/><polygon points="120,48 130,120 110,120" fill="url(#'+id('b')+')"/><polygon points="120,192 130,120 110,120" fill="'+C+'" opacity=".55"/></g><circle cx="120" cy="120" r="6" fill="#fff"/>'}
+  if(i===1){ /* лупа */
+    s+='<g class="q-drift"><circle cx="104" cy="104" r="52" fill="'+C+'" fill-opacity=".14" stroke="url(#'+id('b')+')" stroke-width="9"/><line x1="142" y1="142" x2="194" y2="194" stroke="url(#'+id('b')+')" stroke-width="14" stroke-linecap="round"/>'+
+    '<path d="M72 92 A36 36 0 0 1 98 68" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/>'+
+    '<g class="q-pul" stroke="#fff" stroke-opacity=".8" stroke-width="3" fill="none"><circle cx="104" cy="106" r="7"/><path d="M104 88v-8M104 124v8M86 106h-8M122 106h8" stroke-linecap="round"/></g></g>'}
+  if(i===2){ /* маяк */
+    s+='<g class="q-beam"><path d="M120 64 L236 20 L236 108 Z" fill="url(#'+id('c')+')"/><path d="M120 64 L4 20 L4 108 Z" fill="url(#'+id('c')+')" transform="translate(240 0) scale(-1 1)" opacity="0"/></g>'+
+    '<path d="M98 200 L108 90 H132 L142 200 Z" fill="'+C+'" fill-opacity=".25" stroke="url(#'+id('b')+')" stroke-width="4"/><path d="M103 150 H137 M105 120 H135" stroke="#fff" stroke-opacity=".7" stroke-width="7"/>'+
+    '<rect x="104" y="72" width="32" height="18" rx="3" fill="#fff" fill-opacity=".9"/><circle cx="120" cy="64" r="9" fill="#fff" class="q-pul"/><path d="M104 72 L120 50 L136 72Z" fill="'+C+'"/><path d="M60 208 Q120 190 180 208" fill="none" stroke="'+C+'" stroke-width="4" stroke-linecap="round"/><path d="M40 222 Q120 200 200 222" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round" class="q-wob"/>'}
+  if(i===3){ /* призма */
+    s+='<line x1="10" y1="150" x2="98" y2="128" stroke="#fff" stroke-width="5" stroke-linecap="round" class="q-pul"/><polygon points="120,48 190,176 50,176" fill="'+C+'" fill-opacity=".18" stroke="url(#'+id('b')+')" stroke-width="5" stroke-linejoin="round"/><polygon points="120,80 158,160 82,160" fill="#fff" fill-opacity=".1"/>';
+    ['#FF5C7A','#FFA23C','#FFE45C','#5CE08A','#5CB8FF','#A87CFF'].forEach((c,k)=>{s+='<line class="q-ray" style="animation-delay:'+(k*.25)+'s" x1="150" y1="'+(146+k*0)+'" x2="232" y2="'+(100+k*18)+'" stroke="'+c+'" stroke-width="5" stroke-linecap="round"/>'})}
+  if(i===4){ /* древо смыслов */
+    const N=[[120,196],[120,140],[80,100],[160,100],[56,58],[100,52],[140,52],[184,58]],E=[[0,1],[1,2],[1,3],[2,4],[2,5],[3,6],[3,7]];
+    E.forEach(e=>{s+='<line x1="'+N[e[0]][0]+'" y1="'+N[e[0]][1]+'" x2="'+N[e[1]][0]+'" y2="'+N[e[1]][1]+'" stroke="'+C+'" stroke-width="'+(e[0]===0?7:4)+'" stroke-linecap="round"/>'});
+    N.forEach((n,k)=>{s+='<circle class="q-node" style="animation-delay:'+(k*.3)+'s" cx="'+n[0]+'" cy="'+n[1]+'" r="'+(k===0?9:k<4?10:8)+'" fill="url(#'+id('b')+')"/>'});
+    s+='<path d="M70 212 Q120 200 170 212" stroke="'+C+'" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M104 206 L94 222 M120 204 V224 M136 206 L146 222" stroke="'+C+'" stroke-width="3" stroke-linecap="round" opacity=".7"/>'}
+  if(i===5){ /* ядро сути */
+    s+='<g class="q-spin"><ellipse cx="120" cy="120" rx="98" ry="34" fill="none" stroke="'+C+'" stroke-width="2.5" opacity=".7"/><circle cx="218" cy="120" r="6" fill="#fff"/></g><g class="q-spinr"><ellipse cx="120" cy="120" rx="34" ry="98" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.5"/><circle cx="120" cy="22" r="5" fill="'+C+'"/></g>'+
+    '<g class="q-wob"><polygon points="120,56 172,92 172,148 120,184 68,148 68,92" fill="'+C+'" fill-opacity=".25" stroke="url(#'+id('b')+')" stroke-width="4" stroke-linejoin="round"/><polygon points="120,56 172,92 120,120" fill="#fff" fill-opacity=".55"/><polygon points="120,120 172,92 172,148" fill="'+C+'" fill-opacity=".5"/><polygon points="120,120 172,148 120,184" fill="#fff" fill-opacity=".15"/><polygon points="120,120 68,148 68,92" fill="#fff" fill-opacity=".3"/><circle cx="120" cy="120" r="9" fill="#fff" class="q-pul"/></g>'}
+  return s+'</svg>'}
+function emblem(i,locked,sx){if(S.camp===2)return emblem2(i,locked,sx);sx=sx||'';const id=n=>n+sx+i,c=Math.cos,sn=Math.sin,R=Math.PI/180;
+  let s='<svg viewBox="0 0 240 240" class="embsvg r'+i+(locked?' lk':'')+'" style="--rc:'+RC[i]+'" role="img" aria-label="Эмблема ранга: '+esc(RANKS[i][1])+'"><defs>'+
+   '<radialGradient id="'+id('a')+'"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="'+RC[i]+'" stop-opacity=".7"/><stop offset="1" stop-color="'+RC[i]+'" stop-opacity="0"/></radialGradient>'+
+   '<linearGradient id="'+id('b')+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="'+RC[i]+'"/></linearGradient></defs>';
+  if(i===0){
+    s+='<ellipse class="cloud" cx="105" cy="115" rx="88" ry="46" transform="rotate(-18 105 115)"/><ellipse class="cloud c2" cx="140" cy="135" rx="76" ry="38" transform="rotate(24 140 135)"/>';
+    [[40,60,3],[70,110,2],[100,45,2.5],[130,80,1.5],[160,50,3.5],[190,95,2],[205,150,3],[170,185,2],[130,170,3.5],[95,200,2],[60,170,3],[35,130,2],[120,125,5],[150,130,2],[85,85,1.5],[110,150,2]].forEach((p,k)=>{s+='<circle class="dust" style="animation-duration:'+(3+k%3)+'s;animation-delay:-'+(k*.37)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'"/>'})}
+  if(i===1){
+    s+='<circle class="glow" cx="120" cy="120" r="95" fill="url(#'+id('a')+')"/><path class="flare" d="M120 36 C124 92 148 116 204 120 C148 124 124 148 120 204 C116 148 92 124 36 120 C92 116 116 92 120 36Z" fill="url(#'+id('b')+')"/><circle cx="120" cy="120" r="9" fill="#fff"/>';
+    for(let k=0;k<12;k++){const a=k*30*R+.2,d=70+(k%3)*18;s+='<circle class="spk" style="--dx:'+Math.round(c(a)*d)+'px;--dy:'+Math.round(sn(a)*d)+'px;animation-delay:-'+(k*.23)+'s" cx="120" cy="120" r="'+(2+k%2)+'"/>'}}
+  if(i===2){
+    let p='',q='';for(let k=0;k<16;k++){const r=k%2?44:92,a=(k*22.5-90)*R;p+=(120+r*c(a)).toFixed(1)+','+(120+r*sn(a)).toFixed(1)+' '}
+    for(let k=0;k<16;k++){const r=k%2?30:62,a=(k*22.5-67.5)*R;q+=(120+r*c(a)).toFixed(1)+','+(120+r*sn(a)).toFixed(1)+' '}
+    s+='<circle class="glow" cx="120" cy="120" r="112" fill="url(#'+id('a')+')"/><g class="spin slow">';
+    for(let k=0;k<12;k++)s+='<line class="ray" x1="120" y1="2" x2="120" y2="'+(k%2?12:20)+'" transform="rotate('+(k*30)+' 120 120)"/>';
+    s+='</g><polygon class="pstar" points="'+p+'" fill="url(#'+id('b')+')"/><polygon class="pstar2" points="'+q+'"/><circle cx="120" cy="120" r="10" fill="#fff"/>'}
+  if(i===3){
+    const P=[[38,176],[72,138],[108,150],[140,112],[168,70],[196,112],[188,168],[150,190]],E=[[0,1],[1,2],[2,3],[3,4],[3,5],[5,6],[6,7],[7,2]];
+    for(let k=0;k<18;k++)s+='<circle class="bgd" cx="'+(20+(k*83)%200)+'" cy="'+(20+(k*57)%190)+'" r="1.2"/>';
+    E.forEach((e,k)=>{s+='<line class="edge" style="animation-delay:'+(k*.5)+'s" x1="'+P[e[0]][0]+'" y1="'+P[e[0]][1]+'" x2="'+P[e[1]][0]+'" y2="'+P[e[1]][1]+'"/>'});
+    P.forEach((p,k)=>{s+='<circle class="halo" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k===4?16:11)+'" fill="url(#'+id('a')+')"/><circle class="tw" style="animation-delay:-'+(k*.45)+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="'+(k===4?6.5:4)+'"/>'});
+    s+='<path class="flare2" d="M168 46 L171 66 L190 70 L171 74 L168 94 L165 74 L146 70 L165 66Z"/>'}
+  if(i===4){
+    s+='<g class="spin vslow">';
+    for(let a=0;a<3;a++)for(let j=0;j<34;j++){const t=j/33,an=a*2.0944+t*4.4,r=10+t*98,x=120+r*c(an),y=120+r*sn(an);s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(1+(1-t)*2.4).toFixed(1)+'" fill="hsl('+Math.round(320-t*140)+' 90% '+(70-t*12)+'%)" opacity="'+(.95-t*.45).toFixed(2)+'"/>'}
+    for(let j=0;j<40;j++){const an=j*2.4,r=18+(j*37)%92;s+='<circle cx="'+(120+r*c(an)).toFixed(1)+'" cy="'+(120+r*sn(an)).toFixed(1)+'" r=".9" fill="#fff" opacity=".6"/>'}
+    s+='</g><circle class="glow" cx="120" cy="120" r="36" fill="url(#'+id('a')+')"/><circle cx="120" cy="120" r="7" fill="#fff"/>'}
+  if(i===5){
+    s+='<circle class="glow" cx="120" cy="120" r="115" fill="url(#'+id('a')+')"/><g class="spin vslow">';
+    for(let k=0;k<24;k++)s+='<line class="tick" x1="120" y1="6" x2="120" y2="'+(k%3?14:22)+'" transform="rotate('+(k*15)+' 120 120)"/>';
+    s+='</g><circle class="dring rev" cx="120" cy="120" r="96"/><circle class="arc spin" cx="120" cy="120" r="82" stroke="#FF7A8A" stroke-dasharray="60 455"/><circle class="arc spin rev" cx="120" cy="120" r="82" stroke="#6CE5F0" stroke-dasharray="60 455" stroke-dashoffset="-260"/>';
+    s+='<g class="eye"><path class="lid" d="M24 120 Q120 40 216 120 Q120 200 24 120Z"/><circle cx="120" cy="120" r="36" fill="url(#'+id('b')+')"/><circle cx="120" cy="120" r="16" fill="#101030"/><circle cx="111" cy="111" r="5" fill="#fff"/></g>';
+    for(let k=0;k<3;k++)s+='<g class="spin" style="animation-duration:'+(8+k*4)+'s;animation-direction:'+(k%2?'reverse':'normal')+'"><circle class="sat'+(k%2?' b':'')+'" cx="120" cy="'+(120-104+k*0)+'" r="4.5" transform="rotate('+(k*120)+' 120 120)"/></g>'}
+  return s+'</svg>'}
+
+function vProfile(){const r=rankInfo(),sel=Math.min(profSel<0?r.i:profSel,r.i),lk=false;
+  const played=CM1.filter(x=>S.m1[x.id]).length+CM2.filter(x=>S.m2[x.id]).length;
+  const st=[['Заданий сыграно',played+' из '+(CM1.length+CM2.length)],['Звёзд',(totalStars('m1')+totalStars('m2'))+' из '+(CM1.length+CM2.length)*3],['Верных про признаки',S.st.feat],['Серия дней',S.streak.n],['Рекорд блица',S.st.blitz],['Ошибок в журнале',Object.keys(S.journal).length]];
+  return campSw()+'<div class="hero"><h1>Профиль</h1><p>У каждого ранга своя эмблема и свой цвет. Открытые ранги можно посмотреть, закрытые скрыты под замком.</p></div>'+
+  '<div class="profcols"><div class="card embcard" style="--rc:'+RC[sel]+';background:radial-gradient(circle at 50% 30%,color-mix(in srgb,'+RC[sel]+' 24%,var(--card)),var(--card) 72%)">'+
+  '<small class="tag" style="color:var(--rc)">Ранг '+(sel+1)+' из '+RANKS.length+' · '+esc(RSUB[sel])+'</small>'+
+  '<div class="emb'+(lk?' locked':'')+'" id="emb" data-act="emb" role="button" tabindex="0" aria-label="Эмблема ранга, нажмите">'+emblem(sel,lk)+'</div>'+
+  '<h2 class="rname">'+esc(RANKS[sel][1])+'</h2><p class="muted rdesc">'+(lk?'Откроется при '+RANKS[sel][0]+' XP. Вам не хватает '+(RANKS[sel][0]-XP())+'.':esc(RDESC[sel]))+'</p>'+
+  '<div class="xpbig"><span id="xpn" data-to="'+XP()+'">'+(fresh?0:XP())+'</span> XP</div>'+
+  '<div class="meter"><i style="width:'+(fresh?0:r.pct)+'%" id="xpm" data-to="'+r.pct+'"></i></div>'+
+  '<p class="muted" style="font-size:.88rem">'+(r.next?'До «'+esc(r.nname)+'»: '+(r.next-XP())+' XP':'Высший ранг достигнут')+'</p></div>'+
+  '<div class="stack"><div class="card"><h3 style="margin-bottom:10px">Лестница рангов</h3><div class="ladder">'+RANKS.map((x,i)=>{const on=XP()>=x[0];
+    if(!on)return '<button class="rung locked" style="--rc:'+RC[i]+'" data-act="prank" data-i="'+i+'" aria-label="Ранг закрыт, откроется при '+x[0]+' XP"><span class="mini lockic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><b>Закрытый ранг</b><small>Откроется при '+x[0]+' XP</small></span></button>';
+    return '<button class="rung on'+(i===sel?' sel':'')+'" style="--rc:'+RC[i]+'" data-act="prank" data-i="'+i+'"><span class="mini">'+emblem(i,false,'m')+'</span><span><b>'+esc(x[1])+'</b><small>'+esc(RSUB[i])+' · '+x[0]+' XP</small></span></button>'}).join('')+'</div></div>'+
+  '<div class="card"><h3 style="margin-bottom:10px">Статистика</h3><div class="stats">'+st.map(a=>'<div><b>'+a[1]+'</b><small>'+a[0]+'</small></div>').join('')+'</div></div></div></div>'+
+  '<div class="sec"><h2>Награды</h2><span>'+Object.keys(S.badges).length+' из '+BADGES.length+'</span></div><div class="row">'+BADGES.map(b=>'<span class="chip" style="'+(S.badges[b.id]?'border-color:var(--gold);color:var(--acc)':'opacity:.5')+'">'+esc(b.n)+'</span>').join('')+'</div>'}
+function afterRender(){
+  if(scr==='profile'){const e=$('#emb');if(e){e.addEventListener('pointermove',ev=>{const b=e.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width-.5,y=(ev.clientY-b.top)/b.height-.5;e.style.setProperty('--rx',(-y*18)+'deg');e.style.setProperty('--ry',(x*18)+'deg')});e.addEventListener('pointerleave',()=>{e.style.setProperty('--rx','0deg');e.style.setProperty('--ry','0deg')});e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pulse()}})}
+    if(fresh){fresh=false;const n=$('#xpn'),m=$('#xpm');if(n){const to=+n.dataset.to,still=S.set.motion||matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(still){n.textContent=to;m.style.width=m.dataset.to+'%'}else{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100),ea=1-Math.pow(1-k,3);n.textContent=Math.round(to*ea);m.style.width=(m.dataset.to*ea)+'%';if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}}}
+  if(scr==='uni'){const r=$('#xrr');if(r)r.value=uniP}}
+function pulse(){const e=$('#emb');if(!e)return;e.classList.remove('pulse');void e.offsetWidth;e.classList.add('pulse');beep(true)}
+
+/* ---------- Университет ---------- */
+let uniP=50;const uniFlip={},uniChips={};
+const FUN=[
+ {n:'Байкал',drop:['название','глубина','место на карте','история'],keep:'Природный водоём в котловине',c:'Озеро'},
+ {n:'Юпитер',drop:['название','масса и размер','число спутников','Красное пятно'],keep:'Небесное тело, обращающееся вокруг звезды, круглое и доминирующее на своей орбите',c:'Планета'},
+ {n:'Эйфелева башня',drop:['название','город','высота 330 м','год постройки'],keep:'Высокое узкое сооружение, намного выше своей ширины',c:'Башня'}];
+const CH=[['мой',1,'принадлежность одному владельцу'],['с трещиной',1,'состояние одной вещи'],['стоит на столе',1,'место одной вещи'],['стеклянный',0,'материал: общий признак целого вида']];
+function lab(x,y,w,t,cls,ax,ay,side){const lx=side==='l'?x+w:x,tx=x+w/2;
+  return '<line class="cl '+cls+'" x1="'+lx+'" y1="'+(y+11)+'" x2="'+ax+'" y2="'+ay+'"/><circle class="cd '+cls+'" cx="'+ax+'" cy="'+ay+'" r="3"/><rect class="lb '+cls+'" x="'+x+'" y="'+y+'" width="'+w+'" height="22" rx="8"/><text class="lt '+cls+'" x="'+tx+'" y="'+(y+15)+'" text-anchor="middle">'+t+'</text>'}
+const GLASS='M120 40 L240 40 L224 222 Q223 232 213 232 L147 232 Q137 232 136 222 Z';
+function igChip(x,y,w,h,lines){return '<rect class="igc" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8"/>'+lines.map((t,k)=>'<text class="igct" x="'+(x+w/2)+'" y="'+(y+(h/2)-(lines.length-1)*8+k*16+5)+'" text-anchor="middle">'+t+'</text>').join('')}
+function personReal(){return '<g><circle cx="210" cy="140" r="40" fill="#F2C9A0" stroke="#c99a6e" stroke-width="1.5"/><path d="M170 132 Q172 98 210 98 Q248 98 250 132 Q232 112 210 116 Q188 112 170 132Z" fill="#5a3b25"/>'+
+  '<circle cx="196" cy="144" r="3.5" fill="#3a2a1c"/><circle cx="224" cy="144" r="3.5" fill="#3a2a1c"/><path d="M198 160 Q210 170 222 160" stroke="#9b5a45" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+  '<path d="M134 340 Q134 214 210 214 Q286 214 286 340Z" fill="#6EA0D8" stroke="#4f83c0" stroke-width="1.5"/><path d="M190 214 L210 244 L230 214" fill="#fff" stroke="#4f83c0" stroke-width="1.2"/>'+
+  '<rect x="236" y="262" width="34" height="22" rx="4" fill="#fff" stroke="#8FB3D9"/><path d="M242 270 H264 M242 277 H258" stroke="#8FB3D9" stroke-width="2"/>'+
+  '<rect x="150" y="300" width="22" height="26" rx="4" fill="#C98A4B"/><path d="M172 306 Q182 306 182 314 Q182 322 172 322" stroke="#C98A4B" stroke-width="3" fill="none"/></g>'}
+function personSketch(){const L='stroke="#D9E6F2" fill="none" stroke-width="1.6"';
+  return '<g><circle cx="210" cy="140" r="40" '+L+' fill="rgba(255,255,255,.04)"/><path d="M134 340 Q134 214 210 214 Q286 214 286 340Z" '+L+' fill="rgba(110,160,210,.22)"/>'+
+  '<circle cx="320" cy="270" r="22" '+L+'/><text x="320" y="277" text-anchor="middle" font-size="20" font-weight="700" fill="#D9E6F2">₽</text>'+
+  '<path d="M296 270 L270 270 M278 262 L270 270 L278 278" '+L+'/>'+
+  '<rect x="92" y="284" width="44" height="40" rx="4" '+L+'/><path d="M92 298 H136 M114 284 V298" '+L+' opacity=".7"/><path d="M138 304 L160 304 M152 296 L160 304 L152 312" '+L+'/></g>'}
+function igFunnel(){return '<svg class="igf" viewBox="0 0 120 60" aria-hidden="true"><g stroke="#9aa" stroke-width="1.5" opacity=".7"><path d="M2 14 H22 M6 24 H24 M2 34 H22"/></g><path d="M30 8 H68 L54 30 V50 L44 46 V30 Z" fill="#f4f4f0" stroke="#333" stroke-width="2" stroke-linejoin="round"/><g stroke="#555" stroke-width="2" fill="none"><path d="M76 24 H108 M100 18 L108 24 L100 30"/><path d="M76 38 H108 M100 32 L108 38 L100 44" opacity=".6"/></g></svg>'}
+const IGDEFS='<defs><linearGradient id="igw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe4f7"/><stop offset="1" stop-color="#bcd7ee"/></linearGradient></defs>';
+const NOISE='<g class="igl"><path d="M110 200 L172 196"/><path d="M282 232 L260 262"/><path d="M122 330 L172 318"/><path d="M300 352 L270 320"/></g>'+igChip(14,186,98,28,['Имя: Иван'])+igChip(282,214,128,40,['Пришёл из','Instagram'])+igChip(14,312,108,40,['Скидка','10%'])+igChip(300,340,96,28,['Любит кофе']);
+const SKLAB='<g class="igl2"><path d="M262 82 L240 112"/><path d="M262 292 L346 296" opacity="0"/><path d="M180 334 L160 316"/></g>'+
+  '<text class="igw" x="268" y="80">Человек</text><text class="igw" x="270" y="372">Платит деньги</text><text class="igw" x="146" y="362" text-anchor="end">Получает товар</text><text class="igw" x="146" y="378" text-anchor="end">или услугу</text>';
+function xray(){
+  const real='<svg class="l" viewBox="0 0 420 440" aria-hidden="true">'+IGDEFS+'<rect width="420" height="440" fill="#f4f3ee"/>'+personReal()+NOISE+'</svg>';
+  const bp='<svg class="l bp" viewBox="0 0 420 440" aria-hidden="true"><rect width="420" height="440" fill="#14202e"/>'+personSketch()+SKLAB+'</svg>';
+  return '<div class="xr" id="xr" style="--p:'+uniP+'%">'+real+bp+'<span class="xl"></span></div><input type="range" id="xrr" min="0" max="100" value="'+uniP+'" aria-label="Ползунок: слева один человек, справа понятие клиент"><div class="xcap"><span>Вещь: Иван, любит кофе, пришёл из Instagram, купил со скидкой 10%</span><span>Понятие «клиент»: человек, который платит за товар или услугу</span></div>'}
+function igPanel1(){return '<svg viewBox="0 0 420 440" class="igsvg" role="img" aria-label="Один человек с лишними деталями">'+IGDEFS+personReal()+NOISE+'</svg>'}
+function igPanel2(){return '<svg viewBox="0 0 420 440" class="igsvg" aria-hidden="true">'+IGDEFS+
+  '<clipPath id="igl"><rect x="0" y="0" width="210" height="440"/></clipPath><clipPath id="igr"><rect x="210" y="0" width="210" height="440"/></clipPath>'+
+  '<g clip-path="url(#igl)">'+personReal()+'</g><g clip-path="url(#igr)">'+personSketch()+'</g>'+
+  '<rect x="206" y="40" width="62" height="352" rx="10" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.4)"/>'+
+  '<rect x="268" y="176" width="140" height="30" rx="6" fill="#223347" stroke="#3f5872"/><text x="338" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" letter-spacing=".4">АБСТРАГИРОВАНИЕ</text>'+
+  '<text class="igw" x="274" y="228">Отсечение</text><text class="igw" x="276" y="244">второстепенного</text><text class="igw" x="276" y="260">для выявления сути.</text></svg>'}
+function igPanel3(){return '<svg viewBox="0 0 420 440" class="igsvg" role="img" aria-label="Эскиз понятия клиент">'+personSketch()+SKLAB+'</svg>'}
+function igImg(k){
+  if(k==='tg')return '<svg class="igi" viewBox="0 0 100 80"><rect width="100" height="80" fill="#2a9fd6"/><path d="M20 40 L80 16 L66 64 L46 50 L38 60 L36 46 L72 24 L32 44Z" fill="#fff"/></svg>';
+  if(k==='msg')return '<svg class="igi" viewBox="0 0 100 80"><rect width="100" height="80" fill="#14315a"/><rect x="12" y="14" width="46" height="28" rx="8" fill="#6CE5F0"/><path d="M22 42 L22 54 L34 42Z" fill="#6CE5F0"/><rect x="42" y="36" width="46" height="28" rx="8" fill="#FFC857"/><path d="M78 64 L78 74 L68 64Z" fill="#FFC857"/></svg>';
+  if(k==='ivan')return '<svg class="igi" viewBox="0 0 100 80"><rect width="100" height="80" fill="#e8e4d8"/><circle cx="50" cy="28" r="14" fill="#F2C9A0"/><path d="M22 80 Q22 46 50 46 Q78 46 78 80Z" fill="#6EA0D8"/></svg>';
+  return '<svg class="igi" viewBox="0 0 100 80"><rect width="100" height="80" fill="#14315a"/><circle cx="34" cy="26" r="10" fill="#F2C9A0"/><path d="M14 64 Q14 40 34 40 Q54 40 54 64Z" fill="#6EA0D8"/><circle cx="76" cy="52" r="14" fill="#FFC857"/><text x="76" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="#2A2000">₽</text></svg>'}
+function uniHall(){
+  const key='<svg class="igk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="27" r="8" fill="none" stroke="#5a6672" stroke-width="2"/><path d="M19 21 L35 5 M29 11 L33 15 M24 16 L27 19" stroke="#5a6672" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+  const ev=(a,n,b,c)=>'<div class="evc">'+igImg(a)+'<div class="evt"><small>Имя собственное:</small><b>'+n+'</b></div>'+igFunnel()+igImg(b)+'<div class="evt"><small>Понятие:</small><b>'+c+'</b></div></div>';
+  return '<div class="ig"><div class="igh"><h2>Искусство видеть суть: понятие «клиент»</h2><p>Понятие — это не один конкретный человек со всеми его чертами, а мысль о классе людей, очищенная от случайных деталей.</p></div>'+
+   '<div class="igrow"><div class="igp p1"><h3>Мир вещей (Референт)</h3>'+igPanel1()+'<p class="cap"><b>Единичный человек.</b> Внимание захвачено уникальными, но несущественными деталями: имя, город, любимый напиток, откуда пришёл.</p></div>'+
+   '<div class="igp p2"><h3 class="split">Когнитивный рентген (Процесс)</h3>'+igPanel2()+'</div>'+
+   '<div class="igp p3"><h3>Мир мыслей (Понятие)</h3>'+igPanel3()+'<p class="cap"><b>Эскиз предмета мысли.</b> Остаются только признаки, без которых человек не клиент: он платит и получает товар или услугу. Понимая это, мы понимаем всех клиентов на свете.</p></div></div>'+
+   '<div class="igev"><div class="evh">ПРИМЕРЫ</div><div class="evg">'+ev('tg','Telegram','msg','Мессенджер')+ev('ivan','Иван, купивший курс','cl','Клиент')+'</div></div>'+
+   '<div class="igkey">'+key+'<p>Как только мы добавляем к понятию уточняющие детали (имя, источник, скидку), мы покидаем зону чистого понятия и говорим об одном человеке. Понятие всегда описывает класс, а не единичного человека.</p></div></div>'}
+let uniRoom='hall',uniIntro=false;
+function leaves(){let h='';for(let k=0;k<12;k++)h+='<i class="lf" style="left:'+((k*8.7+3)%100)+'%;animation-delay:'+(-k*1.7)+'s;animation-duration:'+(9+k%5*2)+'s;--c:'+['#C8742B','#B5532A','#D9A441','#8E4A22'][k%4]+'"></i>';return '<div class="leaves" aria-hidden="true">'+h+'</div>'}
+function gate(){return '<div class="gate" id="gate" data-act="skipgate" role="button" aria-label="Пропустить заставку"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5B66B"/><stop offset="1" stop-color="#F6D9A0"/></linearGradient></defs><rect width="400" height="300" fill="url(#gsky)"/><circle cx="330" cy="70" r="30" fill="#FFF1C9" opacity=".8"/>'+
+  '<g fill="#7A3E26"><rect x="40" y="100" width="320" height="170"/><polygon points="30,100 200,40 370,100"/><rect x="180" y="20" width="40" height="30"/><polygon points="176,20 200,2 224,20"/></g>'+
+  '<g fill="#F2C778">'+[62,98,134,246,282,318].map(x=>'<rect x="'+x+'" y="128" width="20" height="30" rx="2"/><rect x="'+x+'" y="188" width="20" height="30" rx="2"/>').join('')+'</g>'+
+  '<rect x="160" y="150" width="80" height="120" fill="#3A1F14"/><rect class="glow" x="164" y="154" width="72" height="116" fill="#FFD88A"/>'+
+  '<g class="dl"><rect x="160" y="150" width="40" height="120" fill="#5C2E1C" stroke="#2B140C" stroke-width="2"/><circle cx="194" cy="212" r="3" fill="#F2C778"/></g><g class="dr"><rect x="200" y="150" width="40" height="120" fill="#5C2E1C" stroke="#2B140C" stroke-width="2"/><circle cx="206" cy="212" r="3" fill="#F2C778"/></g>'+
+  '<rect x="0" y="270" width="400" height="30" fill="#B98A4E"/></svg><div class="gt"><b>Университет</b><span>кампус логики</span></div><small class="gs">Нажмите, чтобы пропустить</small></div>'}
+function uniLab(){return '<div class="lab"><div class="beam" aria-hidden="true"></div><div class="mote m1"></div><div class="mote m2"></div><div class="mote m3"></div><div class="mote m4"></div><div class="screen"><div class="pin"></div><div class="card labcard"><h2>1. Рентген мысли</h2><p class="muted" style="margin:6px 0 14px">Сдвигайте ползунок. Слева вещь, справа то, что остаётся после отбрасывания случайного.</p>'+xray()+'</div></div>'+
+  '<div class="desks" aria-hidden="true"><i></i><i></i><i></i></div></div>'}
+function vUni(){
+  const lab=uniRoom==='lab',hall=!lab;
+  const still=S.set.motion||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let h='<div class="campus '+(hall?'rhall':'rlab')+'">'+leaves()+'<div class="cgrain" aria-hidden="true"></div>'+
+  '<div class="chead"><span class="hand">Кампус</span><div class="rooms" role="tablist"><button role="tab" aria-selected="'+hall+'" class="'+(hall?'on':'')+'" data-act="room" data-r="hall"><b>Главный зал</b><small>теория</small></button><button role="tab" aria-selected="'+lab+'" class="'+(lab?'on':'')+'" data-act="room" data-r="lab"><b>Аудитория</b><small>лаборатория</small></button></div></div>'+
+  '<div class="cwall"><div class="lamp" aria-hidden="true"><i></i></div>'+(hall?'<div class="board">'+uniHall()+'</div>':uniLab())+'</div>'+
+  '<div class="cfoot"><button class="btn" data-act="room" data-r="'+(hall?'lab':'hall')+'">'+(hall?'Пройти в аудиторию →':'← Вернуться в главный зал')+'</button></div>'+
+  (uniIntro&&!still?gate():'')+'</div>';
+  uniIntro=false;return h}
+
+/* ---------- рендер ---------- */
+function render(){renderTop();const v=$('#view');v.className='s-'+scr;
+  const m={hub:vHub,m1:()=>vMap('m1'),m2:()=>vMap('m2'),play:vPlay,result:vResult,journal:vJournal,awards:vAwards,settings:vSettings,profile:vProfile,uni:vUni};
+  let h=m[scr]();if(scr!=='hub'&&scr!=='play'&&scr!=='result')h='<div class="row" style="margin-bottom:10px"><button class="btn" data-act="hub">← На главную</button></div>'+h;
+  v.innerHTML=h;afterRender()}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2500)}
+function applyTheme(){const r=document.documentElement;if(S.set.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.set.theme);document.body.classList.toggle('nomo',!!S.set.motion);sky.refresh()}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;if(e.target.closest('[data-stop]')&&b.classList.contains('ov'))return;
+  const a=b.dataset.act,d=b.dataset;
+  switch(a){
+   case'hub':go('hub');break;case'uni':go('uni');break;case'unitest':startUni();break;
+   case'theme':{const o=['auto','dark','light','ny'];S.set.theme=o[(o.indexOf(S.set.theme)+1)%4];save();applyTheme();render();toast('Тема: '+THN[S.set.theme]);break}case'm1':case'm2':if(d.id){a==='m1'?startM1(d.id):startM2(d.id)}else go(a);break;
+   case'blitz':startBlitz();break;case'daily':startDaily();break;case'journal':go('journal');break;case'awards':go('awards');break;case'settings':go('settings');break;
+   case'drill':startDrill();break;case'ans':answer(+d.i);break;case'next':next();break;
+   case'hint':R.hint=true;render();break;
+   case'back':clearT();go(R&&R.back?R.back:'hub');break;
+   case'room':uniRoom=d.r;render();window.scrollTo(0,0);break;case'skipgate':{const g=$('#gate');if(g)g.remove();break}case'camp':if(d.seen){S.c2seen=true}switchCamp(+d.c);if(d.seen)go('hub');break;case'again':R.again();break;case'nextm':R.next();break;
+   case'help':$('#layer').innerHTML=helpModal();break;
+   case'closehelp':$('#layer').innerHTML='';S.seen=true;save();break;
+   case'set':{const v=d.v==='true'?true:d.v==='false'?false:d.v;S.set[d.k]=v;save();applyTheme();render();break}
+   case'profile':go('profile');break;case'uni':go('uni');break;
+   case'theme':{const o=['auto','dark','light','ny'];S.set.theme=o[(o.indexOf(S.set.theme)+1)%4];save();applyTheme();render();break}
+   case'prank':if(+d.i>rankInfo().i){toast('Откроется при '+RANKS[+d.i][0]+' XP');break}profSel=+d.i;render();break;case'emb':pulse();break;
+   case'flip':uniFlip[d.i]=1;render();break;case'chip':uniChips[d.i]=!uniChips[d.i];render();break;
+   case'reset':if(!confirmReset){confirmReset=true;render()}else{confirmReset=false;S=def();save();applyTheme();toast('Прогресс стёрт');go('hub')}break}});
+document.addEventListener('input',e=>{if(e.target.id==='xrr'){uniP=+e.target.value;const x=$('#xr');if(x)x.style.setProperty('--p',uniP+'%')}});
+document.addEventListener('keydown',e=>{
+  if(scr!=='play'||!R||e.ctrlKey||e.metaKey||e.altKey)return;const q=curQ();if(!q)return;
+  if(!R.locked){let i=-1;if(q.type==='bin'){if(e.key==='ArrowLeft'||e.key==='1')i=0;if(e.key==='ArrowRight'||e.key==='2')i=1}else if(/^[1-4]$/.test(e.key))i=+e.key-1;
+    if(i>=0&&i<(q.labels||q.opts).length){e.preventDefault();answer(i)}}
+  else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'&&R.kind!=='blitz'){e.preventDefault();next()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#layer').innerHTML){$('#layer').innerHTML=''}});
+
+document.addEventListener('input',e=>{if(e.target.id==='xr'){const x=e.target.closest('.card').querySelector('.xray');if(x)x.style.setProperty('--x',e.target.value+'%')}});
+/* ---------- звёздное небо ---------- */
+const sky=(function(){const c=$('#sky'),x=c.getContext('2d');let W=0,H=0,st=[],fl=[],col='rgba(255,255,255,.8)',pa=.5,snow=false,raf=0,last=0;
+  const still=()=>S.set.motion||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;
+    st=Array.from({length:Math.min(150,Math.floor(W*H/9000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6.3,s:Math.random()*.002+.0006}));
+    fl=Array.from({length:Math.min(120,Math.floor(W*H/12000))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.8,v:Math.random()*18+10,p:Math.random()*6.3}))}
+  function refresh(){const cs=getComputedStyle(document.documentElement);col=cs.getPropertyValue('--star').trim()||col;pa=parseFloat(cs.getPropertyValue('--pa'))||.5;snow=document.documentElement.getAttribute('data-theme')==='ny';draw(performance.now())}
+  function draw(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;x.clearRect(0,0,W,H);const moving=!still();
+    if(snow){x.fillStyle='#fff';fl.forEach(f=>{if(moving){f.y+=f.v*dt;f.x+=Math.sin(t/1500+f.p)*10*dt;if(f.y>H+6){f.y=-6;f.x=Math.random()*W}}x.globalAlpha=.35+f.r/4;x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fill()});x.globalAlpha=1;return}
+    const px=moving?((t/1000*5)%(W+360))-180:W*.82,py=H*.2+(moving?Math.sin(t/9000)*18:0),r=Math.min(70,W*.12);
+    x.save();x.globalAlpha=pa;const g=x.createRadialGradient(px-r*.3,py-r*.3,r*.1,px,py,r);g.addColorStop(0,'#9d86ff');g.addColorStop(.6,'#5B3FD0');g.addColorStop(1,'#1a1250');
+    x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,6.283);x.fill();x.strokeStyle='rgba(108,229,240,.8)';x.lineWidth=2;x.beginPath();x.ellipse(px,py,r*1.7,r*.38,-.35,0,6.283);x.stroke();x.restore();
+    x.fillStyle=col;st.forEach(s=>{x.globalAlpha=moving?.35+.65*Math.abs(Math.sin(t*s.s+s.p)):.7;x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()});x.globalAlpha=1}
+  function loop(t){draw(t);raf=requestAnimationFrame(loop)}
+  function start(){cancelAnimationFrame(raf);if(!still()&&!document.hidden)raf=requestAnimationFrame(loop);else draw(performance.now())}
+  addEventListener('resize',()=>{size();start()});document.addEventListener('visibilitychange',start);
+  return{init(){size();refresh();start()},refresh(){refresh();start()}}})();
+
+/* ---------- запуск ---------- */
+checkC1();setCamp();save();applyTheme();sky.init();render();
+if(!S.seen){$('#layer').innerHTML=helpModal()}
+})();
+
+</script>
+
+</body></html>
